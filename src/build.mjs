@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const C = JSON.parse(readFileSync(join(ROOT, "src/content.json"), "utf8"));
 const JSONLD = readFileSync(join(ROOT, "src/jsonld.html"), "utf8");
+const NMS_LOGO = readFileSync(join(ROOT, "assets/nmslab.svg"), "utf8").trim().replace("<svg ", '<svg aria-hidden="true" ');
 const L = C.links;
 const LANGS = ["en", "el"];
 const PAGES = ["home", "research", "publications", "projects", "teaching", "about", "contact"];
@@ -25,8 +26,8 @@ const ICON = {
 const arrow = '<span class="arrow" aria-hidden="true">→</span>';
 
 const UI = {
-  en: { skip: "Skip to content", ghEyebrow: "Open source · GitHub", ghTitle: "Code, tools & research prototypes", ghButton: "View on GitHub", theme: "Toggle light / dark theme", langLabel: "Language", pageTitle: "Cybersecurity Research", ogLocale: "en_GB" },
-  el: { skip: "Μετάβαση στο περιεχόμενο", ghEyebrow: "Ανοιχτός κώδικας · GitHub", ghTitle: "Κώδικας, εργαλεία & ερευνητικά πρωτότυπα", ghButton: "Προβολή στο GitHub", theme: "Εναλλαγή φωτεινού / σκοτεινού θέματος", langLabel: "Γλώσσα", pageTitle: "Έρευνα στην Κυβερνοασφάλεια", ogLocale: "el_GR" },
+  en: { skip: "Skip to content", ghButton: "View on GitHub", theme: "Toggle light / dark theme", langLabel: "Language", pageTitle: "Cybersecurity Research", ogLocale: "en_GB" },
+  el: { skip: "Μετάβαση στο περιεχόμενο", ghButton: "Προβολή στο GitHub", theme: "Εναλλαγή φωτεινού / σκοτεινού θέματος", langLabel: "Γλώσσα", pageTitle: "Έρευνα στην Κυβερνοασφάλεια", ogLocale: "el_GR" },
 };
 
 function layout(lang, page, title, description, body) {
@@ -80,7 +81,7 @@ function layout(lang, page, title, description, body) {
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23000' width='64' height='64' rx='14'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='24' fill='%23fff'%3ES%5C%3C/text%3E%3C/svg%3E" />
     <link rel="apple-touch-icon" href="${base}og-image.png" />
     <link rel="manifest" href="${base}site.webmanifest" />
-    <script>try{var t=localStorage.getItem("sk-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>${legacy}
+    <script>try{var t=localStorage.getItem("sk-mode");if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>${legacy}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
@@ -88,16 +89,7 @@ function layout(lang, page, title, description, body) {
 ${page === "home" ? JSONLD : ""}  </head>
   <body>
     <a class="skip" href="#main">${esc(u.skip)}</a>
-${page === "home" ? `    <aside class="gh-strip" aria-label="GitHub">
-      <div class="wrap gh-strip__inner">
-        <div>
-          <span class="eyebrow">${esc(u.ghEyebrow)}</span>
-          <p class="gh-strip__title">${esc(u.ghTitle)}</p>
-        </div>
-        <a class="gh-button" href="${L.github}" target="_blank" rel="noopener me">${ICON.github} ${esc(u.ghButton)} <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </aside>
-` : ""}    <header class="site-header">
+    <header class="site-header">
       <div class="wrap site-header__inner">
         <a class="brand" href="./" aria-label="${esc(t.profile.name)}">
           <span class="brand__mark">S\\KARAGIANNIS</span>
@@ -110,6 +102,7 @@ ${page === "home" ? `    <aside class="gh-strip" aria-label="GitHub">
             <a href="${other("el")}" hreflang="el" lang="el"${lang === "el" ? ' aria-current="true"' : ""}>ΕΛ</a>
           </div>
           <button class="icon-btn theme-toggle" type="button" aria-label="${esc(u.theme)}">${ICON.moon}${ICON.sun}</button>
+          <a class="gh-button" href="${L.github}" target="_blank" rel="noopener me" aria-label="${esc(u.ghButton)}">${ICON.github}<span class="gh-button__label">${esc(u.ghButton)}</span></a>
           <button class="icon-btn menu-btn" type="button" aria-label="${esc(t.common.menu)}" aria-expanded="false">${ICON.menu}</button>
         </div>
       </div>
@@ -133,6 +126,7 @@ function footer(lang, href) {
           <div>
             <div class="site-footer__mark">S\\KARAGIANNIS</div>
             <p>${esc(t.common.footerRights)}<br />${esc(t.common.footerLab)}</p>
+            ${nmsBadge(t, "nms-badge--footer")}
           </div>
           <div>
             <h4>${esc(t.common.navigate)}</h4>
@@ -174,7 +168,7 @@ const sectionHead = (eyebrow, title, link = "") => `<div class="section__head re
 const pad = (n) => String(n + 1).padStart(2, "0");
 
 const areaCards = (t) => t.researchAreas.map((a, i) => `<article class="card reveal">
-              <span class="card__num">${pad(i)}</span>
+              <div class="card__top">${areaIcon(a.id)}<span class="card__num">${pad(i)}</span></div>
               <h3>${esc(a.title)}</h3>
               <p>${esc(a.description)}</p>
             </article>`).join("\n            ");
@@ -195,7 +189,8 @@ const projectCard = (t, i) => {
   const p = C.projects[i];
   const c = t.projectsList[i];
   const links = [p.demo && ext(p.demo, esc(t.common.liveDemo)), p.github && ext(p.github, `${esc(t.common.github)} →`)].filter(Boolean).join("");
-  return `<article class="card reveal">
+  return `<article class="card card--media reveal">
+              ${cover(c.name)}
               <span class="card__meta">${esc(c.role)}</span>
               <h3>${esc(c.name)}</h3>
               <p class="card__meta" style="text-transform:none;letter-spacing:0;font-family:inherit;font-size:15px;color:var(--text);font-weight:600">${esc(c.full)}</p>
@@ -237,14 +232,81 @@ const cta = (t, href) => `      <section class="cta">
         </div>
       </section>`;
 
+const nmsBadge = (t, cls = "") => `<a class="nms-badge ${cls}" href="${L.nmslab}" target="_blank" rel="noopener">${NMS_LOGO}<span><strong>NMSLab</strong><small>${esc(t.profile.lab)}</small></span></a>`;
+
+const AREA_ICON = {
+  ctf: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  gbl: '<rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18" cy="13" r=".9" fill="currentColor"/>',
+  "cyber-ranges": '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7l-5 9M13 7l5 9M7.2 18h9.6"/>',
+  adversary: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/>',
+  healthcare: '<path d="M2 12h4l2-5 4 10 2-5h8"/>',
+  privacy: '<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 018 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/>',
+};
+const areaIcon = (id) => `<span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${AREA_ICON[id] || ""}</svg></span>`;
+
+// Deterministic generative cover art per project (mono, uses currentColor)
+function cover(name) {
+  let h = 2166136261;
+  for (const ch of name) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  const kind = Math.floor(rnd() * 4);
+  let g = "";
+  if (kind === 0) {
+    const cx = 240 + rnd() * 120, cy = 40 + rnd() * 100;
+    for (let r = 20; r < 420; r += 22) g += `<circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="${r}" opacity="${(1 - r / 440).toFixed(2)}"/>`;
+  } else if (kind === 1) {
+    for (let x = 14; x < 400; x += 22) for (let y = 14; y < 200; y += 22) {
+      const v = rnd();
+      g += v > .8 ? `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>` : `<circle cx="${x}" cy="${y}" r="1.6" fill="currentColor" stroke="none" opacity=".45"/>`;
+    }
+  } else if (kind === 2) {
+    const amp = 10 + rnd() * 22, f = .015 + rnd() * .02;
+    for (let i = 0; i < 14; i++) {
+      let d = `M0 ${20 + i * 13}`;
+      for (let x = 0; x <= 400; x += 10) d += ` L${x} ${(20 + i * 13 + Math.sin(x * f + i * .5) * amp * (i / 14)).toFixed(1)}`;
+      g += `<path d="${d}" opacity="${(.25 + i / 20).toFixed(2)}"/>`;
+    }
+  } else {
+    const pts = Array.from({ length: 16 }, () => [20 + rnd() * 360, 20 + rnd() * 160]);
+    pts.forEach((a, i) => pts.slice(i + 1).forEach((b) => { if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 120) g += `<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}" opacity=".45"/>`; }));
+    pts.forEach(([x, y]) => (g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.5" fill="currentColor" stroke="none"/>`));
+  }
+  const mono = name.replace(/[^A-Za-z0-9 -]/g, "").split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  return `<div class="cover" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2">${g}</svg><span class="cover__mono">${esc(mono)}</span></div>`;
+}
+
+function pubChart(t) {
+  const years = C.publications.map((p) => p.year);
+  const min = Math.min(...years), max = Math.max(...years);
+  const rows = [];
+  for (let y = min; y <= max; y++) rows.push([y, years.filter((v) => v === y).length]);
+  const peak = Math.max(...rows.map((r) => r[1]));
+  const label = t.home.stats.publications;
+  return `<figure class="chart reveal">
+            <figcaption class="chart__cap"><span class="eyebrow">${esc(label)} / ${min}–${max}</span><strong>${C.publications.length}</strong></figcaption>
+            <div class="chart__plot" role="img" aria-label="${esc(label)}: ${rows.map(([y, n]) => `${y}: ${n}`).join(", ")}">
+              ${rows.map(([y, n]) => `<div class="chart__col" tabindex="0" data-tip="${y} · ${n}"><div class="chart__bar" style="height:${n ? Math.max(4, (n / peak) * 100) : 0}%">${n === peak ? `<span class="chart__peak">${n}</span>` : ""}</div><span class="chart__year">'${String(y).slice(2)}</span></div>`).join("")}
+            </div>
+            <table class="sr-only"><caption>${esc(label)}</caption><tbody>${rows.map(([y, n]) => `<tr><th scope="row">${y}</th><td>${n}</td></tr>`).join("")}</tbody></table>
+          </figure>`;
+}
+
+const marquee = () => {
+  const items = C.euProgrammes.map((x) => `<span class="marquee__item">${esc(x)}</span>`).join("");
+  return `<div class="marquee reveal"><div class="marquee__track">${items}<span aria-hidden="true" class="marquee__dup">${items}</span></div></div>`;
+};
+
+let IMG_BASE = "";
+
 const RENDER = {
   home(t, href) {
     const pubs = [...C.publications].sort((a, b) => b.year - a.year).slice(0, 5);
     const stats = [["479+", t.home.stats.citations], [String(C.publications.length), t.home.stats.publications], [String(C.euProgrammes.length), t.home.stats.euProjects], ["2022", t.home.stats.phd]];
     const selected = C.projects.map((p, i) => i).filter((i) => !C.projects[i].featured).slice(0, 3);
     return `      <section class="hero">
-        <div class="wrap hero__inner">
-          <span class="hero__badge">${esc(t.home.affiliation)}</span>
+        <div class="wrap hero__inner hero__inner--split">
+          <div class="hero__copy">
+          <a class="hero__badge" href="${L.nmslab}" target="_blank" rel="noopener">${NMS_LOGO}${esc(t.home.affiliation)}</a>
           <h1 class="hero__title">S\\KARAGIANNIS</h1>
           <p class="hero__tagline">${esc(t.common.tagline)}</p>
           <p class="hero__lead">${esc(t.home.heroLead)} <strong>${esc(t.home.heroEmph)}</strong>.</p>
@@ -253,6 +315,12 @@ const RENDER = {
             <a class="btn" href="${href("publications")}">${esc(t.common.publications)}</a>
             ${ext(L.scholar, esc(t.common.scholar), "btn")}
           </div>
+          </div>
+          <figure class="portrait">
+            <img src="${IMG_BASE}assets/karagiannis.jpg" width="400" height="500" alt="${esc(t.profile.name)}" />
+            <span class="portrait__term" aria-hidden="true"><b>$</b> ./play --learn --defend<i></i></span>
+            <figcaption>${nmsBadge(t)}</figcaption>
+          </figure>
         </div>
       </section>
       <section class="stats wrap" aria-label="Metrics">
@@ -263,7 +331,7 @@ const RENDER = {
           <div class="reveal"><span class="eyebrow">${esc(t.home.aboutEyebrow)}</span><h2 class="section__title">${esc(t.home.aboutTitle)}</h2></div>
           <div class="prose reveal">
             <p>${esc(t.profile.bio)}</p>
-            <p>${esc(t.home.aboutBody2Prefix)} <strong>${esc(t.profile.lab)}</strong>${esc(t.home.aboutBody2Suffix)}</p>
+            <p>${esc(t.home.aboutBody2Prefix)} <a class="inline-link" href="${L.nmslab}" target="_blank" rel="noopener"><strong>${esc(t.profile.lab)}</strong></a>${esc(t.home.aboutBody2Suffix)}</p>
             <div class="btn-row" style="margin-top:32px"><a class="link-arrow" href="${href("about")}">${esc(t.common.fullBiography)} →</a></div>
           </div>
         </div>
@@ -288,6 +356,7 @@ const RENDER = {
       <section class="section section--soft">
         <div class="wrap">
           ${sectionHead(t.home.scholarshipEyebrow, t.home.scholarshipTitle, `<a class="link-arrow" href="${href("publications")}">${esc(t.common.fullList)}</a>`)}
+          ${pubChart(t)}
           <div class="list reveal">
             ${pubs.map((p) => pubItem(t, p)).join("\n            ")}
           </div>
@@ -296,7 +365,9 @@ const RENDER = {
       <section class="section">
         <div class="wrap">
           ${sectionHead(t.home.euEyebrow, t.home.euTitle)}
-          ${chips()}
+        </div>
+        ${marquee()}
+        <div class="wrap">
         </div>
       </section>
 ${cta(t, href)}`;
@@ -354,6 +425,7 @@ ${cta(t, href)}`;
             </div>
             <input class="search" type="search" placeholder="${esc(p.searchPlaceholder)}" aria-label="${esc(p.searchPlaceholder)}" />
           </div>
+          ${pubChart(t)}
           <p class="count">${esc(t.common.showing)} <span data-count>${pubs.length}</span> ${esc(t.common.of)} ${pubs.length} ${esc(t.common.works)}</p>
           <div class="list" data-pubs>
             ${pubs.map((x) => pubItem(t, x)).join("\n            ")}
@@ -438,7 +510,7 @@ ${cta(t, href)}`;
     return `${pageHero(p.eyebrow, p.title, esc(p.description))}
       <section class="section">
         <div class="wrap split">
-          <div class="reveal"><span class="eyebrow">${esc(p.profile)}</span><h2 class="section__title">${esc(t.profile.name)}</h2><p style="margin-top:14px;color:var(--muted)">${esc(t.profile.title)}</p></div>
+          <div class="reveal"><figure class="portrait portrait--sm"><img src="${IMG_BASE}assets/karagiannis.jpg" width="400" height="500" alt="${esc(t.profile.name)}" loading="lazy" /></figure><span class="eyebrow">${esc(p.profile)}</span><h2 class="section__title">${esc(t.profile.name)}</h2><p style="margin-top:14px;color:var(--muted)">${esc(t.profile.title)}</p><div style="margin-top:24px">${nmsBadge(t)}</div></div>
           <div class="prose reveal"><p>${esc(t.profile.bio)}</p><p>${esc(t.profile.bioExtended)}</p></div>
         </div>
       </section>
@@ -466,6 +538,7 @@ ${cta(t, href)}`;
             <div><dt>Google Scholar</dt><dd>${ext(L.scholar, `${L.citations}+ ${esc(t.common.citations)}`)}</dd></div>
             <div><dt>GitHub</dt><dd>${ext(L.github, "dr-skaragiannis")}</dd></div>
             <div><dt>${esc(p.institution)}</dt><dd>${ext(L.ionio, esc(t.profile.affiliation))}</dd></div>
+            <div><dt>NMSLab</dt><dd>${ext(L.nmslab, "nmslab.di.ionio.gr")}</dd></div>
           </dl>
         </div>
       </section>
@@ -497,7 +570,7 @@ ${cta(t, href)}`;
         <div class="wrap split">
           <div class="reveal"><span class="eyebrow">${esc(p.affiliation)}</span><h2 class="section__title">${esc(t.profile.affiliation)}</h2></div>
           <dl class="kv reveal">
-            <div><dt>${esc(p.institution)}</dt><dd>${esc(t.profile.lab)}</dd></div>
+            <div><dt>${esc(p.institution)}</dt><dd>${ext(L.nmslab, esc(t.profile.lab))}</dd><dd style="margin-top:16px">${nmsBadge(t)}</dd></div>
             <div><dt>${esc(p.location)}</dt><dd>${esc(t.profile.location)}</dd></div>
             <div><dt>${esc(p.also)}</dt><dd>${ext(L.ionio, esc(p.staffPage))}</dd></div>
           </dl>
@@ -522,6 +595,7 @@ for (const lang of LANGS) {
   const outDir = lang === "en" ? ROOT : join(ROOT, "el");
   mkdirSync(outDir, { recursive: true });
   const href = (p) => (p === "home" ? "./" : file(p));
+  IMG_BASE = lang === "en" ? "" : "../";
   for (const page of PAGES) {
     const html = layout(lang, page, t.nav[page], DESC(t, page), RENDER[page](t, href));
     writeFileSync(join(outDir, file(page)), html);

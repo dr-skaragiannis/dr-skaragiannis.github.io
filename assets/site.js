@@ -7,7 +7,7 @@
     toggle.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("sk-theme", next); } catch (e) {}
+      try { localStorage.setItem("sk-mode", next); } catch (e) {}
     });
   }
 

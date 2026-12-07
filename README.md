@@ -66,6 +66,8 @@ Commit the regenerated files and push; GitHub Pages serves the repository root d
 ├── assets/
 │   ├── style.css              # Theme: colours, type, layout
 │   ├── site.js                # Theme toggle, mobile menu, reveal, publication filters
+│   ├── karagiannis.jpg         # Portrait (from NMSLab people page)
+│   ├── nmslab.svg             # NMSLab logo, single colour
 │   └── logo-dark.svg, logo-light.svg
 ├── src/
 │   ├── content.json           # Canonical content (EN / EL)
@@ -80,7 +82,7 @@ Commit the regenerated files and push; GitHub Pages serves the repository root d
 
 ## Configuration notes
 
-- **Theme**: dark by default; the toggle remembers the choice in `localStorage` (`sk-theme`)
+- **Theme**: dark by default; the toggle remembers the choice in `localStorage` (`sk-mode`)
 - **Language**: English at `/`, Greek at `/el/`; the `EN | ΕΛ` switch links between matching pages
 - **Old links**: hash URLs from the previous site (`#/research`, …) redirect to the new pages
 - **Canonical identity links**: see `links` in `src/content.json`
