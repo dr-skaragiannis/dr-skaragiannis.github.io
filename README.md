@@ -66,8 +66,7 @@ Commit the regenerated files and push; GitHub Pages serves the repository root d
 ├── assets/
 │   ├── style.css              # Theme: colours, type, layout
 │   ├── site.js                # Theme toggle, mobile menu, reveal, publication filters
-│   ├── karagiannis.jpg         # Portrait (from NMSLab people page)
-│   ├── nmslab.svg             # NMSLab logo, single colour
+│   ├── nmslab.svg             # NMSLab logo (footer)
 │   └── logo-dark.svg, logo-light.svg
 ├── src/
 │   ├── content.json           # Canonical content (EN / EL)

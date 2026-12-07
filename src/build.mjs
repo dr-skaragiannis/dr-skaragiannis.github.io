@@ -296,17 +296,14 @@ const marquee = () => {
   return `<div class="marquee reveal"><div class="marquee__track">${items}<span aria-hidden="true" class="marquee__dup">${items}</span></div></div>`;
 };
 
-let IMG_BASE = "";
-
 const RENDER = {
   home(t, href) {
     const pubs = [...C.publications].sort((a, b) => b.year - a.year).slice(0, 5);
     const stats = [["479+", t.home.stats.citations], [String(C.publications.length), t.home.stats.publications], [String(C.euProgrammes.length), t.home.stats.euProjects], ["2022", t.home.stats.phd]];
     const selected = C.projects.map((p, i) => i).filter((i) => !C.projects[i].featured).slice(0, 3);
     return `      <section class="hero">
-        <div class="wrap hero__inner hero__inner--split">
-          <div class="hero__copy">
-          <a class="hero__badge" href="${L.nmslab}" target="_blank" rel="noopener">${NMS_LOGO}${esc(t.home.affiliation)}</a>
+        <div class="wrap hero__inner">
+          <a class="hero__badge" href="${L.nmslab}" target="_blank" rel="noopener">${esc(t.home.affiliation)}</a>
           <h1 class="hero__title">S\\KARAGIANNIS</h1>
           <p class="hero__tagline">${esc(t.common.tagline)}</p>
           <p class="hero__lead">${esc(t.home.heroLead)} <strong>${esc(t.home.heroEmph)}</strong>.</p>
@@ -315,12 +312,6 @@ const RENDER = {
             <a class="btn" href="${href("publications")}">${esc(t.common.publications)}</a>
             ${ext(L.scholar, esc(t.common.scholar), "btn")}
           </div>
-          </div>
-          <figure class="portrait">
-            <img src="${IMG_BASE}assets/karagiannis.jpg" width="400" height="500" alt="${esc(t.profile.name)}" />
-            <span class="portrait__term" aria-hidden="true"><b>$</b> ./play --learn --defend<i></i></span>
-            <figcaption>${nmsBadge(t)}</figcaption>
-          </figure>
         </div>
       </section>
       <section class="stats wrap" aria-label="Metrics">
@@ -510,7 +501,7 @@ ${cta(t, href)}`;
     return `${pageHero(p.eyebrow, p.title, esc(p.description))}
       <section class="section">
         <div class="wrap split">
-          <div class="reveal"><figure class="portrait portrait--sm"><img src="${IMG_BASE}assets/karagiannis.jpg" width="400" height="500" alt="${esc(t.profile.name)}" loading="lazy" /></figure><span class="eyebrow">${esc(p.profile)}</span><h2 class="section__title">${esc(t.profile.name)}</h2><p style="margin-top:14px;color:var(--muted)">${esc(t.profile.title)}</p><div style="margin-top:24px">${nmsBadge(t)}</div></div>
+          <div class="reveal"><span class="eyebrow">${esc(p.profile)}</span><h2 class="section__title">${esc(t.profile.name)}</h2><p style="margin-top:14px;color:var(--muted)">${esc(t.profile.title)}</p></div>
           <div class="prose reveal"><p>${esc(t.profile.bio)}</p><p>${esc(t.profile.bioExtended)}</p></div>
         </div>
       </section>
@@ -570,7 +561,7 @@ ${cta(t, href)}`;
         <div class="wrap split">
           <div class="reveal"><span class="eyebrow">${esc(p.affiliation)}</span><h2 class="section__title">${esc(t.profile.affiliation)}</h2></div>
           <dl class="kv reveal">
-            <div><dt>${esc(p.institution)}</dt><dd>${ext(L.nmslab, esc(t.profile.lab))}</dd><dd style="margin-top:16px">${nmsBadge(t)}</dd></div>
+            <div><dt>${esc(p.institution)}</dt><dd>${ext(L.nmslab, esc(t.profile.lab))}</dd></div>
             <div><dt>${esc(p.location)}</dt><dd>${esc(t.profile.location)}</dd></div>
             <div><dt>${esc(p.also)}</dt><dd>${ext(L.ionio, esc(p.staffPage))}</dd></div>
           </dl>
@@ -595,7 +586,6 @@ for (const lang of LANGS) {
   const outDir = lang === "en" ? ROOT : join(ROOT, "el");
   mkdirSync(outDir, { recursive: true });
   const href = (p) => (p === "home" ? "./" : file(p));
-  IMG_BASE = lang === "en" ? "" : "../";
   for (const page of PAGES) {
     const html = layout(lang, page, t.nav[page], DESC(t, page), RENDER[page](t, href));
     writeFileSync(join(outDir, file(page)), html);
