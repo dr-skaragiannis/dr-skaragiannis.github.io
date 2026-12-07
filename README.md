@@ -27,7 +27,7 @@ The site is designed as a long-lived public presence and as a foundation for fut
 | Feature | Description |
 |--------|-------------|
 | **Bilingual UI** | Full English and Greek (Ελληνικά) interface with scientific terminology; `EN \| ΕΛ` toggle |
-| **Light / Dark theme** | Body sections adapt; **header, hero, and footer remain always dark** |
+| **Mono theme** | Black by default with a pure-white light mode |
 | **Brand lockup** | Single-line `S\KARAGIANNIS` wordmark with tagline |
 | **Research catalogue** | Filterable publications, project cards, EU Horizon programme list |
 | **Featured product** | ZeroCrowd PhishGame live demo and repository links |
@@ -39,83 +39,51 @@ The site is designed as a long-lived public presence and as a foundation for fut
 
 ## Technology stack
 
-- **React 19** + **TypeScript**  
-- **Vite 7** (single-file production build via `vite-plugin-singlefile`)  
-- **Tailwind CSS 4**  
-- **React Router** (HashRouter for portable static hosting)  
-- Custom design tokens (ink / cream / bronze accent), Instrument Serif + Inter + JetBrains Mono  
+- Plain static **HTML + CSS + a little vanilla JS** — no framework, no bundler, no `npm install`
+- Pages are generated from one content file by a dependency-free Node script
+- Monochrome black & white theme; Inter Tight (display), Inter (body), JetBrains Mono (labels)
 
 ---
 
-## Getting started
+## Editing content
 
-### Prerequisites
-
-- Node.js 20+ (recommended)  
-- npm 10+
-
-### Install
+All text, links, publications and projects live in **`src/content.json`** (English and Greek under `i18n.en` / `i18n.el`).
 
 ```bash
-npm install
+node src/build.mjs   # regenerates the HTML pages and sitemap.xml
 ```
 
-### Development
-
-```bash
-npm run dev
-```
-
-### Production build
-
-```bash
-npm run build
-```
-
-Output is written to `dist/` (typically a single self-contained `index.html` suitable for static hosting or GitHub Pages).
-
-### Preview
-
-```bash
-npm run preview
-```
+Commit the regenerated files and push; GitHub Pages serves the repository root directly.
 
 ---
 
 ## Project structure
 
 ```
-├── index.html                 # HTML shell, SEO meta, theme/lang boot script
-├── LICENSE.md                 # All Rights Reserved — proprietary licence
-├── README.md                  # This file
-├── public/
-│   ├── logo-dark.svg          # Wordmark for light backgrounds
-│   ├── logo-light.svg         # Wordmark for dark backgrounds
-│   ├── og-image.png           # Open Graph / social share image
-│   ├── robots.txt
-│   ├── sitemap.xml
-│   └── site.webmanifest
-└── src/
-    ├── App.tsx                # Router
-    ├── main.tsx               # Providers (theme, language)
-    ├── index.css              # Design tokens, surfaces, zone-dark
-    ├── components/            # Layout, Logo, toggles, Section, PageHeader
-    ├── context/               # ThemeContext, LanguageContext
-    ├── data/content.ts        # Canonical research data (pubs, projects, links)
-    ├── i18n/translations.ts   # EN / EL copy
-    └── pages/                 # Home, Research, Publications, Projects, Teaching, About, Contact
+├── index.html, research.html, publications.html,
+│   projects.html, teaching.html, about.html, contact.html   # English pages (generated)
+├── el/                        # Greek pages (generated)
+├── assets/
+│   ├── style.css              # Theme: colours, type, layout
+│   ├── site.js                # Theme toggle, mobile menu, reveal, publication filters
+│   └── logo-dark.svg, logo-light.svg
+├── src/
+│   ├── content.json           # Canonical content (EN / EL)
+│   ├── jsonld.html            # Structured data injected on the home page
+│   └── build.mjs              # Static page generator
+├── og-image.png, site.webmanifest, robots.txt, sitemap.xml
+├── LICENSE.md
+└── README.md
 ```
 
 ---
 
 ## Configuration notes
 
-- **Theme** preference: `localStorage` key `sk-theme` (`dark` \| `light`)  
-- **Language** preference: `localStorage` key `sk-lang` (`en` \| `el`)  
-- **Routing**: Hash-based (`#/research`, etc.) for maximum compatibility with static hosts  
-- **Canonical identity links**: ORCID, Google Scholar, ResearchGate, GitHub, Ionian University staff page — see `src/data/content.ts`
-
-Update `public/sitemap.xml` and Open Graph URLs in `index.html` when the production domain is finalised.
+- **Theme**: dark by default; the toggle remembers the choice in `localStorage` (`sk-theme`)
+- **Language**: English at `/`, Greek at `/el/`; the `EN | ΕΛ` switch links between matching pages
+- **Old links**: hash URLs from the previous site (`#/research`, …) redirect to the new pages
+- **Canonical identity links**: see `links` in `src/content.json`
 
 ---
 

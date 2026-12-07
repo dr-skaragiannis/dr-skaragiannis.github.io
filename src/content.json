@@ -1,0 +1,1151 @@
+{
+  "site": "https://dr-skaragiannis.github.io",
+  "links": {
+    "email": "skaragiannis@ionio.gr",
+    "orcid": "0000-0001-9571-4417",
+    "github": "https://github.com/dr-skaragiannis",
+    "scholar": "https://scholar.google.com/citations?user=nldsDgQAAAAJ",
+    "researchgate": "https://www.researchgate.net/profile/Stylianos-Karagiannis",
+    "linkedin": "https://www.linkedin.com/in/stylianos-karagiannis/",
+    "instagram": "https://www.instagram.com/s.karagiannis.dr/",
+    "facebook": "https://www.facebook.com/Karagiannis.Stylianos/",
+    "ionio": "https://di.ionio.gr/en/department/staff/1061-karagiannis/",
+    "citations": 479
+  },
+  "euProgrammes": [
+    "AI4CYBER",
+    "DYNABIC",
+    "DAIS",
+    "CYBERSECPRO",
+    "SPHINX",
+    "AI4HEALTHSEC",
+    "MOORE4MEDICAL",
+    "NITRO"
+  ],
+  "projects": [
+    {
+      "name": "ZeroCrowd PhishGame",
+      "featured": true,
+      "tags": [
+        "Phishing",
+        "GBL",
+        "LLM",
+        "Education",
+        "EN/EL",
+        "Live Demo"
+      ],
+      "github": "https://github.com/dr-skaragiannis/ZeroCrowd-PhishGame",
+      "demo": "https://dr-skaragiannis.github.io/ZeroCrowd-PhishGame/"
+    },
+    {
+      "name": "DICOM Simulation",
+      "featured": false,
+      "tags": [
+        "DICOM",
+        "PACS",
+        "Python",
+        "Healthcare",
+        "GitHub"
+      ],
+      "github": "https://github.com/dr-skaragiannis/dicom_simulation"
+    },
+    {
+      "name": "eHealth-DT",
+      "featured": false,
+      "tags": [
+        "Digital Twin",
+        "Healthcare",
+        "Python",
+        "GitHub"
+      ],
+      "github": "https://github.com/dr-skaragiannis/eHealth-DT"
+    },
+    {
+      "name": "NITRO",
+      "featured": false,
+      "tags": [
+        "5G",
+        "IoT",
+        "Cyber Range",
+        "ARES 2024"
+      ]
+    },
+    {
+      "name": "PocketCTF",
+      "featured": false,
+      "tags": [
+        "CTF",
+        "A&D",
+        "Education",
+        "Information 2021"
+      ]
+    },
+    {
+      "name": "Chidroid",
+      "featured": false,
+      "tags": [
+        "IoMT",
+        "Healthcare",
+        "Android",
+        "Applied Sciences 2023"
+      ]
+    },
+    {
+      "name": "A-DEMO",
+      "featured": false,
+      "tags": [
+        "ATT&CK",
+        "Emulation",
+        "Rootkit",
+        "PCI 2021"
+      ]
+    },
+    {
+      "name": "NICE-by-Design Cyber Range",
+      "featured": false,
+      "tags": [
+        "NICE",
+        "SOC",
+        "Cyber Range",
+        "JNSM 2024"
+      ]
+    },
+    {
+      "name": "Shennina",
+      "featured": false,
+      "tags": [
+        "AI",
+        "Pentest",
+        "ARES 2024"
+      ]
+    },
+    {
+      "name": "Digital Twin Cyber Range",
+      "featured": false,
+      "tags": [
+        "Digital Twin",
+        "SOC",
+        "IFIP DBSec 2021"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "year": 2025,
+      "title": "Red vs. Blue Team training scenarios for 5G/6G networks",
+      "authors": "Karagiannis, S., Kasotakis, A., Magkos, E., & Ntantogian, C.",
+      "venue": "International Conference on Availability, Reliability and Security (ARES)",
+      "type": "conference",
+      "pages": "pp. 37–54, Springer Nature"
+    },
+    {
+      "year": 2025,
+      "title": "An intelligent network fuzzer for protocol testing in healthcare systems",
+      "authors": "Nguyen, M.-D., Nguyen, H. N., de Souza, L. M., Karagiannis, S., Cavalli, A. R., & de Oca, E. M.",
+      "venue": "International Conference on Availability, Reliability and Security (ARES)",
+      "type": "conference",
+      "pages": "pp. 213–231, Springer Nature"
+    },
+    {
+      "year": 2024,
+      "title": "Towards NICE-by-design cybersecurity learning environments: A cyber range for SOC teams",
+      "authors": "Karagiannis, S., Magkos, E., Karavaras, E., Karnavas, A., Nikiforos, M. N., & Ntantogian, C.",
+      "venue": "Journal of Network and Systems Management",
+      "type": "journal",
+      "pages": "32(2), 42",
+      "citations": 12
+    },
+    {
+      "year": 2024,
+      "title": "Mastering data privacy: leveraging K-anonymity for robust health data sharing",
+      "authors": "Karagiannis, S., Ntantogian, C., Magkos, E., Tsohou, A., & Ribeiro, L. L.",
+      "venue": "International Journal of Information Security",
+      "type": "journal",
+      "pages": "23(3), 2189–2201",
+      "citations": 33
+    },
+    {
+      "year": 2024,
+      "title": "Swarm-intelligence for the modern ICT ecosystems",
+      "authors": "Hatzivasilis, G., Lakka, E., Athanatos, M., Ioannidis, S., Kalogiannis, G., et al. (incl. Karagiannis, S.)",
+      "venue": "International Journal of Information Security",
+      "type": "journal",
+      "pages": "23(4), 2951–2975",
+      "citations": 10
+    },
+    {
+      "year": 2024,
+      "title": "AI-powered penetration testing using Shennina: from simulation to validation",
+      "authors": "Karagiannis, S., Fusco, C., Agathos, L., Mallouli, W., Casola, V., Ntantogian, C., et al.",
+      "venue": "ARES 2024",
+      "type": "conference",
+      "citations": 9
+    },
+    {
+      "year": 2024,
+      "title": "NITRO: an interconnected 5G-IoT cyber range",
+      "authors": "Farao, A., Ntantogian, C., Karagiannis, S., et al.",
+      "venue": "ARES 2024",
+      "type": "conference"
+    },
+    {
+      "year": 2023,
+      "title": "Chidroid: A mobile Android application for log collection and security analysis in healthcare and IoMT",
+      "authors": "Karagiannis, S., Ribeiro, L. L., Ntantogian, C., Magkos, E., & Campos, L. M.",
+      "venue": "Applied Sciences",
+      "type": "journal",
+      "pages": "13(5), 3061",
+      "citations": 18
+    },
+    {
+      "year": 2023,
+      "title": "Cybersecurity and medical imaging: a simulation-based approach to DICOM communication",
+      "authors": "Karagiannis, S., Magkos, E., Ntantogian, C., Cabecinha, R., & Fotis, T.",
+      "venue": "Applied Sciences",
+      "type": "journal",
+      "pages": "13(18), 10072",
+      "citations": 12
+    },
+    {
+      "year": 2023,
+      "title": "Unraveling the complexity of mobile application permissions: Strategies to enhance users' privacy education",
+      "authors": "Lavranou, R., Karagiannis, S., Tsohou, A., & Magkos, E.",
+      "venue": "European Journal of Engineering and Technology Research",
+      "type": "journal",
+      "pages": "87–95",
+      "citations": 7
+    },
+    {
+      "year": 2022,
+      "title": "Systematic design, deployment and evaluation of gamified cybersecurity learning environments",
+      "authors": "Karagiannis, S.",
+      "venue": "PhD Thesis, Ionian University, Greece",
+      "type": "thesis"
+    },
+    {
+      "year": 2022,
+      "title": "Analysis and evaluation of Capture the Flag challenges in secure mobile application development",
+      "authors": "Karagiannis, S., Magkos, E., Chalavazis, G., & Nikiforos, M. N.",
+      "venue": "International Journal on Integrating Technology in Education",
+      "type": "journal",
+      "pages": "11, 19–35"
+    },
+    {
+      "year": 2022,
+      "title": "A comparative analysis of VirusTotal and desktop antivirus detection capabilities",
+      "authors": "Leka, C., Ntantogian, C., Karagiannis, S., Magkos, E., & Verykios, V. S.",
+      "venue": "IISA 2022",
+      "type": "conference",
+      "citations": 23
+    },
+    {
+      "year": 2022,
+      "title": "Incident handling for healthcare organizations and supply-chains",
+      "authors": "Lakka, E., Hatzivasilis, G., Karagiannis, S., Alexopoulos, A., Athanatos, M., et al.",
+      "venue": "IEEE ISCC 2022",
+      "type": "conference",
+      "citations": 10
+    },
+    {
+      "year": 2022,
+      "title": "A constructive approach for raising information privacy competences: the case of escape room games",
+      "authors": "Papaioannou, T., Tsohou, A., Bounias, G., & Karagiannis, S.",
+      "venue": "International Conference on Trust and Privacy in Digital Business",
+      "type": "conference",
+      "pages": "pp. 33–49",
+      "citations": 8
+    },
+    {
+      "year": 2022,
+      "title": "Requirements for an information privacy pedagogy based on the constructivism learning theory",
+      "authors": "Papaioannou, T., Tsohou, A., Karyda, M., & Karagiannis, S.",
+      "venue": "ARES 2022 — ETACS Workshop",
+      "type": "conference",
+      "citations": 7
+    },
+    {
+      "year": 2021,
+      "title": "A digital twin-based cyber range for SOC analysts",
+      "authors": "Vielberth, M., Glas, M., Dietz, M., Karagiannis, S., Magkos, E., & Pernul, G.",
+      "venue": "IFIP DBSec 2021",
+      "type": "conference",
+      "pages": "pp. 293–311",
+      "citations": 66
+    },
+    {
+      "year": 2021,
+      "title": "Adapting CTF challenges into virtual cybersecurity learning environments",
+      "authors": "Karagiannis, S., & Magkos, E.",
+      "venue": "Information & Computer Security",
+      "type": "journal",
+      "pages": "29(1), 105–132",
+      "citations": 55
+    },
+    {
+      "year": 2021,
+      "title": "PocketCTF: a fully featured approach for hosting portable attack and defense cybersecurity exercises",
+      "authors": "Karagiannis, S., Ntantogian, C., Magkos, E., Ribeiro, L. L., & Campos, L.",
+      "venue": "Information",
+      "type": "journal",
+      "pages": "12(8), 318",
+      "citations": 24
+    },
+    {
+      "year": 2021,
+      "title": "A process to facilitate automated automotive cybersecurity testing",
+      "authors": "Marksteiner, S., Marko, N., Smulders, A., Karagiannis, S., Stahl, F., et al.",
+      "venue": "IEEE VTC2021-Spring",
+      "type": "conference",
+      "citations": 18
+    },
+    {
+      "year": 2021,
+      "title": "A-DEMO: ATT&CK documentation, emulation and mitigation operations — a rootkit case study",
+      "authors": "Karagiannis, S., Tokatlis, A., Pelekis, S., Kontoulis, M., Doukas, G., Ntanos, C., et al.",
+      "venue": "Pan-Hellenic Conference on Informatics (PCI)",
+      "type": "conference",
+      "pages": "pp. 328–333",
+      "citations": 10
+    },
+    {
+      "year": 2020,
+      "title": "Engaging students in basic cybersecurity concepts using digital game-based learning: Computer games as virtual learning environments",
+      "authors": "Karagiannis, S., & Magkos, E.",
+      "venue": "Advances in Core Computer Science-Based Technologies (Springer)",
+      "type": "book",
+      "pages": "pp. 55–81",
+      "citations": 46
+    },
+    {
+      "year": 2020,
+      "title": "An analysis and evaluation of open source Capture the Flag platforms as cybersecurity e-learning tools",
+      "authors": "Karagiannis, S., Maragkos-Belmpas, E., & Magkos, E.",
+      "venue": "IFIP World Conference on Information Security Education",
+      "type": "conference",
+      "pages": "pp. 61–77",
+      "citations": 38
+    },
+    {
+      "year": 2020,
+      "title": "Game-based information security/privacy education and awareness: theory and practice",
+      "authors": "Karagiannis, S., Papaioannou, T., Magkos, E., & Tsohou, A.",
+      "venue": "EMCIS 2020",
+      "type": "conference",
+      "pages": "pp. 509–525",
+      "citations": 33
+    },
+    {
+      "year": 2020,
+      "title": "Sandboxing the cyberspace for cybersecurity education and learning",
+      "authors": "Karagiannis, S., Magkos, E., Ntantogian, C., & Ribeiro, L. L.",
+      "venue": "European Symposium on Research in Computer Security (ESORICS Workshops)",
+      "type": "conference",
+      "pages": "pp. 181–196",
+      "citations": 13
+    },
+    {
+      "year": 2018,
+      "title": "User profiling in cybersecurity education and training",
+      "authors": "Karagiannis, S., & Magkos, E.",
+      "venue": "MCIS 2018",
+      "type": "conference"
+    },
+    {
+      "year": 2017,
+      "title": "Decentralized Internet privacy: Towards a blockchain framework for healthcare",
+      "authors": "Karagiannis, S., & Magkos, E.",
+      "venue": "MCIS 2017",
+      "type": "conference"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "nav": {
+        "home": "Home",
+        "research": "Research",
+        "publications": "Publications",
+        "projects": "Projects",
+        "teaching": "Teaching",
+        "about": "About",
+        "contact": "Contact"
+      },
+      "common": {
+        "tagline": "Play . Learn . Defend",
+        "exploreResearch": "Explore research",
+        "publications": "Publications",
+        "scholar": "Scholar",
+        "viewAll": "View all →",
+        "fullList": "Full list →",
+        "allProjects": "All projects →",
+        "fullBiography": "Full biography",
+        "getInTouch": "Get in touch",
+        "liveDemo": "Live demo →",
+        "github": "GitHub",
+        "launchDemo": "Launch live demo",
+        "viewGithub": "View on GitHub",
+        "citations": "citations",
+        "cites": "cites",
+        "showing": "Showing",
+        "of": "of",
+        "works": "works",
+        "items": "items",
+        "noPubs": "No publications match your filters.",
+        "light": "Light",
+        "dark": "Dark",
+        "menu": "Menu",
+        "navigate": "Navigate",
+        "connect": "Connect",
+        "collaborate": "Collaborate",
+        "featuredLive": "Featured · Live",
+        "live": "Live",
+        "platformMetrics": "Platform metrics",
+        "playLearnDefend": "Play · Learn · Defend",
+        "researchSystems": "Research systems",
+        "allProjectsTitle": "All projects",
+        "methodologicalThemes": "Methodological themes",
+        "collaborativeProgrammes": "Collaborative programmes",
+        "euContext": "EU-funded research context",
+        "euContextBody": "Many prototypes above emerged from multi-partner Horizon efforts spanning AI for cyber defence, digital twins for medical devices, edge intelligence, and healthcare security operations.",
+        "footerRights": "Dr. Stylianos Karagiannis · Ionian University",
+        "footerLab": "NMSLab · Corfu, Greece",
+        "cyberEduDef": "Cybersecurity · Education · Defence",
+        "openMail": "Open mail client",
+        "editMessage": "Edit message"
+      },
+      "home": {
+        "affiliation": "Department of Informatics, Ionian University",
+        "heroLead": "Postdoctoral researcher in cybersecurity. Building gamified learning environments, cyber ranges, and defence training systems so people can",
+        "heroEmph": "play, learn, and defend",
+        "aboutEyebrow": "About",
+        "aboutTitle": "Research at the intersection of security and learning",
+        "aboutBody2Prefix": "Affiliated with",
+        "aboutBody2Suffix": ", and collaborator on European Horizon programmes spanning AI-driven cyber defence, healthcare security, and next-generation network ranges.",
+        "focusEyebrow": "Focus",
+        "focusTitle": "Research areas",
+        "scholarshipEyebrow": "Scholarship",
+        "scholarshipTitle": "Selected publications",
+        "systemsEyebrow": "Systems",
+        "systemsTitle": "Selected projects",
+        "euEyebrow": "European research programmes",
+        "euTitle": "Contributing to Horizon cybersecurity initiatives",
+        "ctaTitle": "Open to research collaboration, visiting talks, and doctoral supervision enquiries.",
+        "stats": {
+          "citations": "Citations",
+          "publications": "Publications",
+          "euProjects": "EU Projects",
+          "phd": "Ph.D."
+        }
+      },
+      "research": {
+        "eyebrow": "Research",
+        "title": "Cybersecurity that teaches defenders to think.",
+        "description": "Work spanning Capture the Flag design, game-based learning theory, cyber ranges aligned to workforce frameworks, adversary emulation, and security for healthcare and next-generation networks.",
+        "approach": "Approach",
+        "approachTitle": "From theory to live training environments",
+        "approachBody": "The research programme treats cybersecurity education as a design science problem: learning outcomes must be explicit, environments must be reproducible, and evaluation must measure skill growth—not only engagement.",
+        "artefacts": "Artefacts",
+        "artefactsTitle": "Research prototypes & platforms",
+        "detailedProjects": "Detailed project pages →",
+        "euHorizon": "EU Horizon",
+        "programmeTitle": "Programme participation",
+        "programmeBody": "Senior researcher contributions across AI-enabled cyber defence, healthcare security, edge intelligence, and interconnected cyber ranges.",
+        "pillars": [
+          {
+            "t": "Constructivist pedagogy",
+            "d": "Privacy and security learning grounded in constructivism, escape rooms, and alternate reality games."
+          },
+          {
+            "t": "NICE-aligned design",
+            "d": "Cyber ranges mapped to Protect & Defend specialty areas for SOC analyst pathways."
+          },
+          {
+            "t": "Portable CTF platforms",
+            "d": "Attack–defence exercises that institutions can host without heavy infrastructure."
+          },
+          {
+            "t": "Adversary realism",
+            "d": "ATT&CK-documented scenarios, rootkit case studies, and AI-assisted pentesting validation."
+          }
+        ]
+      },
+      "publications": {
+        "eyebrow": "Publications",
+        "title": "Peer-reviewed research & scholarly output.",
+        "descriptionPrefix": "A selection of journal articles, conference papers, book chapters and the Ph.D. thesis. Approximately",
+        "descriptionSuffix": "+ citations on Google Scholar.",
+        "filters": {
+          "all": "All",
+          "journal": "Journals",
+          "conference": "Conferences",
+          "book": "Book chapters",
+          "thesis": "Thesis"
+        },
+        "searchPlaceholder": "Search title, author, venue…",
+        "footerNote": "For the authoritative citation list and metrics, visit Google Scholar or ResearchGate.",
+        "orcid": "ORCID"
+      },
+      "projects": {
+        "eyebrow": "Projects",
+        "title": "Platforms, ranges, and experimental systems.",
+        "description": "Research software and training environments designed for reproducibility, pedagogical clarity, and operational realism—from live phishing arenas to portable CTFs and interconnected cyber ranges.",
+        "principle": "Core principle: “Awareness should be transformed into a repeatedly practised skill.”",
+        "metrics": {
+          "scoring": "Scoring dimensions",
+          "tiers": "Difficulty tiers",
+          "indicators": "Indicator categories",
+          "achievements": "Achievements",
+          "arenas": "Arena modes",
+          "educator": "Educator sections"
+        },
+        "themes": [
+          {
+            "t": "Reproducibility",
+            "d": "Portable stacks, documented topologies, and scenario packs that other labs can redeploy."
+          },
+          {
+            "t": "Workforce alignment",
+            "d": "Learning outcomes mapped to NICE specialty areas and SOC operational roles."
+          },
+          {
+            "t": "Domain realism",
+            "d": "Healthcare (DICOM/IoMT), automotive, and 5G/6G threat models embedded in exercises."
+          }
+        ]
+      },
+      "teaching": {
+        "eyebrow": "Teaching",
+        "title": "Courses that turn theory into defensive practice.",
+        "description": "Instruction at the Department of Informatics, Ionian University—covering cryptography, systems security, digital forensics, and cyberattack detection, with a strong emphasis on experiential learning.",
+        "current": "Current courses",
+        "curriculum": "Curriculum",
+        "philosophy": "Philosophy",
+        "philosophyTitle": "Play. Learn. Defend.",
+        "philosophyBody": "Teaching is inseparable from the research agenda. Students engage CTF challenges, sandboxed labs, and scenario-driven exercises so that abstract security concepts become operational habits.",
+        "topics": "Topics informed by research",
+        "themesTitle": "Themes that cross the classroom",
+        "supervision": "Supervision & collaboration",
+        "supervisionBody": "Enquiries from undergraduate and graduate students interested in CTF design, cyber ranges, privacy pedagogy, healthcare security, or AI-assisted security testing are welcome. Please include a short research interest statement when reaching out.",
+        "pillars": [
+          {
+            "t": "Challenge-based labs",
+            "d": "CTF-style tasks with clear learning outcomes, not only flags."
+          },
+          {
+            "t": "User profiling",
+            "d": "Adaptive paths that respect prior skillsets and motivations."
+          },
+          {
+            "t": "Constructivist design",
+            "d": "Learners build mental models through guided discovery and reflection."
+          },
+          {
+            "t": "Operational fidelity",
+            "d": "SOC-oriented scenarios, forensics workflows, and adversary tactics."
+          }
+        ],
+        "levels": {
+          "undergrad": "Undergraduate",
+          "graduate": "Graduate / Advanced"
+        }
+      },
+      "about": {
+        "eyebrow": "About",
+        "title": "Biography & academic path.",
+        "description": "From full-stack engineering roots to a research career in cybersecurity education, cyber ranges, and European collaborative programmes.",
+        "profile": "Profile",
+        "education": "Education",
+        "experience": "Experience",
+        "identifiers": "Identifiers",
+        "institution": "Institution page"
+      },
+      "contact": {
+        "eyebrow": "Contact",
+        "title": "Start a conversation.",
+        "description": "Research collaboration, speaking invitations, student supervision, or press enquiries—email directly or connect on the networks below.",
+        "email": "Email",
+        "emailNote": "Preferred channel for academic and research correspondence. Please include a short context line in the subject when possible.",
+        "social": "Social & profiles",
+        "affiliation": "Affiliation",
+        "institution": "Institution",
+        "location": "Location",
+        "also": "Also",
+        "staffPage": "Ionian University staff page"
+      },
+      "profile": {
+        "name": "Dr. Stylianos Karagiannis",
+        "shortName": "S. Karagiannis",
+        "title": "Postdoctoral Researcher · Cybersecurity",
+        "affiliation": "Department of Informatics, Ionian University",
+        "lab": "Networks, Multimedia and Security Systems Laboratory (NMSLab)",
+        "location": "Corfu, Greece",
+        "bio": "Dr. Stylianos Karagiannis is a Postdoctoral Researcher and Academic Fellow at the Department of Informatics, Ionian University. He completed his Ph.D. in Cybersecurity in 2022, with a thesis on the systematic design, deployment and evaluation of gamified cybersecurity learning environments. His work bridges Capture the Flag (CTF) challenges, Game-Based Learning, Cyber Ranges, adversary emulation, and digital twins—advancing how defenders train against real-world threats.",
+        "bioExtended": "He holds an M.Sc. in Information Systems (2017) from Ionian University and a B.Sc. / Diploma in Computer Science, Informatics and Telecommunications (2013) from the Technical University of Larissa, University of Thessaly. Beyond academia, he has served as Senior Researcher on multiple EU Horizon programmes with PDMFC (Lisbon), contributing to AI4CYBER, DYNABIC, DAIS, CYBERSECPRO, SPHINX, AI4HEALTHSEC, MOORE4MEDICAL, and NITRO. He teaches Applied Cryptography, Computer Security and Data Protection, and Digital Forensics and Cyberattack Detection."
+      },
+      "researchAreas": [
+        {
+          "id": "ctf",
+          "title": "Capture the Flag (CTF)",
+          "description": "Design, adaptation and evaluation of CTF challenges as structured cybersecurity learning environments, including portable attack–defence platforms such as PocketCTF."
+        },
+        {
+          "id": "gbl",
+          "title": "Game-Based Learning & Gamification",
+          "description": "Theory-driven gamification and serious games for security and privacy education, grounded in constructivist pedagogy and user profiling."
+        },
+        {
+          "id": "cyber-ranges",
+          "title": "Cyber Ranges & Digital Twins",
+          "description": "NICE-aligned cyber ranges for SOC teams, digital-twin based training environments, and interconnected 5G-IoT ranges (NITRO)."
+        },
+        {
+          "id": "adversary",
+          "title": "Adversary Emulation",
+          "description": "ATT&CK-mapped documentation, emulation and mitigation workflows (A-DEMO), AI-powered penetration testing, and red/blue scenarios for 5G/6G."
+        },
+        {
+          "id": "healthcare",
+          "title": "Healthcare & IoMT Security",
+          "description": "DICOM communication simulations, Chidroid log collection for smart healthcare devices, k-anonymity for health data sharing, and incident handling for healthcare supply chains."
+        },
+        {
+          "id": "privacy",
+          "title": "Privacy Education & Pedagogy",
+          "description": "Information privacy pedagogy based on constructivism, escape-room interventions, mobile permission literacy, and ARG-based awareness programmes."
+        }
+      ],
+      "education": [
+        {
+          "degree": "Ph.D. in Cybersecurity",
+          "institution": "Ionian University — Department of Informatics",
+          "year": "2022",
+          "detail": "Thesis: Systematic design, deployment and evaluation of gamified cybersecurity learning environments. Supervisor: Prof. Emmanouil Magkos."
+        },
+        {
+          "degree": "M.Sc. in Information Systems",
+          "institution": "Ionian University — Department of Informatics",
+          "year": "2017",
+          "detail": "Focus on Informatics and Information Systems."
+        },
+        {
+          "degree": "B.Sc. & Diploma in Computer Science, Informatics & Telecommunications",
+          "institution": "Technical University of Larissa — University of Thessaly",
+          "year": "2013",
+          "detail": "Undergraduate studies in computer science and telecommunications engineering."
+        }
+      ],
+      "experience": [
+        {
+          "role": "Postdoctoral Researcher & Academic Fellow",
+          "org": "Ionian University — Department of Informatics / NMSLab",
+          "period": "2022 — Present",
+          "location": "Corfu, Greece",
+          "points": [
+            "Research on cyber ranges, CTF, digital twins, LLMs in cybersecurity, and adversary emulation.",
+            "Teaching: Applied Cryptography, Computer Security & Data Protection, Digital Forensics.",
+            "Institutional representation in EU projects including NITRO (5G-IoT cyber range)."
+          ]
+        },
+        {
+          "role": "Senior Researcher",
+          "org": "PDMFC",
+          "period": "2020 — 2025",
+          "location": "Lisbon, Portugal",
+          "points": [
+            "EU Horizon research: AI4CYBER, DYNABIC, DAIS, CYBERSECPRO, SPHINX, AI4HEALTHSEC, MOORE4MEDICAL.",
+            "Healthcare cybersecurity, IoMT logging (Chidroid), privacy-preserving data sharing.",
+            "AI-powered penetration testing (Shennina) and automated security testing pipelines."
+          ]
+        },
+        {
+          "role": "Research Scientist",
+          "org": "Beyond Vision",
+          "period": "2019 — 2021",
+          "location": "Portugal",
+          "points": [
+            "Applied research on cybersecurity tooling and experimental platforms."
+          ]
+        }
+      ],
+      "courses": [
+        {
+          "code": "MO140",
+          "name": "Applied Cryptography",
+          "levelKey": "graduate"
+        },
+        {
+          "code": "HY250",
+          "name": "Computer Security and Data Protection",
+          "levelKey": "undergrad"
+        },
+        {
+          "code": "MO260",
+          "name": "Digital Forensics and Cyberattack Detection",
+          "levelKey": "graduate"
+        }
+      ],
+      "projectsList": [
+        {
+          "name": "ZeroCrowd PhishGame",
+          "full": "Live Phishing Simulation Training Arena",
+          "role": "Creator · Lead",
+          "description": "A gamified cybersecurity education platform that trains genuine phishing-recognition skills—not merely awareness. Analysts examine realistic email simulations across five escalating difficulty tiers, annotate suspicious elements, justify assessments, and issue a final phishing-or-legitimate judgment. Available in English and Greek; additional languages on request.",
+          "highlights": [
+            "Structured annotation of sender, subject, and body with safe/malicious classification",
+            "Reasoning assessed via LLM or deterministic concept-coverage scoring",
+            "Nine achievements, five-tier progression, and global top-50 XP leaderboard",
+            "Five scoring dimensions · six indicator categories · three arena modes · seven educator sections",
+            "Dynamic scenario generation through LLM vs. static traditional awareness training"
+          ]
+        },
+        {
+          "name": "DICOM Simulation",
+          "full": "Medical Imaging Cybersecurity Lab",
+          "role": "Lead · GitHub",
+          "description": "Python DICOM simulator that sends .dcm files from a local folder to a PACS server using pynetdicom and pydicom. Supports cybersecurity testing of medical imaging communication pipelines, as described in the Applied Sciences 2023 paper."
+        },
+        {
+          "name": "eHealth-DT",
+          "full": "Digital Twin for Healthcare Services",
+          "role": "Lead · GitHub",
+          "description": "Digital twin prototype for healthcare services—modelling clinical and infrastructure components to support security analysis, simulation, and service-level experimentation in eHealth environments."
+        },
+        {
+          "name": "NITRO",
+          "full": "Interconnected 5G-IoT Cyber Range",
+          "role": "Researcher / Co-author",
+          "description": "An interconnected cyber range targeting 5G and IoT ecosystems, enabling realistic multi-domain training and evaluation scenarios for next-generation network security."
+        },
+        {
+          "name": "PocketCTF",
+          "full": "Portable Attack & Defense Exercises",
+          "role": "Lead author",
+          "description": "A fully featured approach for hosting portable attack-and-defense cybersecurity exercises, lowering the barrier to hands-on CTF deployment in academic settings."
+        },
+        {
+          "name": "Chidroid",
+          "full": "IoMT Log Collection & Security Analysis",
+          "role": "Lead author",
+          "description": "Android application for retrieving, collecting and distributing logs from smart healthcare devices, enabling dataset creation and edge-oriented security analysis for IoMT."
+        },
+        {
+          "name": "A-DEMO",
+          "full": "ATT&CK Documentation, Emulation & Mitigation",
+          "role": "Lead author",
+          "description": "Framework for deploying and documenting realistic cyberattack scenarios with ATT&CK mapping—demonstrated via a rootkit case study for structured red-team documentation."
+        },
+        {
+          "name": "NICE-by-Design Cyber Range",
+          "full": "Cyber Range for SOC Teams",
+          "role": "Lead author",
+          "description": "A cyber range designed against the NICE framework for SOC analyst training, covering defence analysis, infrastructure support and vulnerability assessment specialty areas."
+        },
+        {
+          "name": "Shennina",
+          "full": "AI-Powered Penetration Testing",
+          "role": "Co-author",
+          "description": "From simulation to validation: integrating AI-driven techniques into penetration testing workflows to accelerate discovery and improve reproducibility of security assessments."
+        },
+        {
+          "name": "Digital Twin Cyber Range",
+          "full": "SOC Analyst Training Environment",
+          "role": "Co-author",
+          "description": "A digital twin-based cyber range tailored for Security Operations Center analysts, combining realistic infrastructure models with structured training scenarios."
+        }
+      ]
+    },
+    "el": {
+      "nav": {
+        "home": "Αρχική",
+        "research": "Έρευνα",
+        "publications": "Δημοσιεύσεις",
+        "projects": "Έργα",
+        "teaching": "Διδασκαλία",
+        "about": "Βιογραφικό",
+        "contact": "Επικοινωνία"
+      },
+      "common": {
+        "tagline": "Παίζω . Μαθαίνω . Αμύνομαι",
+        "exploreResearch": "Εξερεύνηση έρευνας",
+        "publications": "Δημοσιεύσεις",
+        "scholar": "Scholar",
+        "viewAll": "Όλα →",
+        "fullList": "Πλήρης κατάλογος →",
+        "allProjects": "Όλα τα έργα →",
+        "fullBiography": "Πλήρες βιογραφικό",
+        "getInTouch": "Επικοινωνία",
+        "liveDemo": "Ζωντανή επίδειξη →",
+        "github": "GitHub",
+        "launchDemo": "Εκκίνηση ζωντανής επίδειξης",
+        "viewGithub": "Προβολή στο GitHub",
+        "citations": "αναφορές",
+        "cites": "αναφ.",
+        "showing": "Εμφάνιση",
+        "of": "από",
+        "works": "εργασίες",
+        "items": "στοιχεία",
+        "noPubs": "Καμία δημοσίευση δεν αντιστοιχεί στα φίλτρα.",
+        "light": "Φωτεινό",
+        "dark": "Σκοτεινό",
+        "menu": "Μενού",
+        "navigate": "Πλοήγηση",
+        "connect": "Σύνδεση",
+        "collaborate": "Συνεργασία",
+        "featuredLive": "Προβεβλημένο · Ζωντανά",
+        "live": "Ζωντανά",
+        "platformMetrics": "Μετρικές πλατφόρμας",
+        "playLearnDefend": "Παίζω · Μαθαίνω · Αμύνομαι",
+        "researchSystems": "Ερευνητικά συστήματα",
+        "allProjectsTitle": "Όλα τα έργα",
+        "methodologicalThemes": "Μεθοδολογικοί άξονες",
+        "collaborativeProgrammes": "Συνεργατικά προγράμματα",
+        "euContext": "Πλαίσιο χρηματοδοτούμενης έρευνας ΕΕ",
+        "euContextBody": "Πολλά από τα παραπάνω πρωτότυπα προέκυψαν από πολυεταιρικές δράσεις Horizon που καλύπτουν ΤΝ για κυβερνοάμυνα, ψηφιακά δίδυμα ιατρικών συσκευών, υπολογισμό αιχμής και επιχειρήσεις ασφάλειας στην υγεία.",
+        "footerRights": "Δρ. Στυλιανός Καραγιάννης · Ιόνιο Πανεπιστήμιο",
+        "footerLab": "NMSLab · Κέρκυρα, Ελλάδα",
+        "cyberEduDef": "Κυβερνοασφάλεια · Εκπαίδευση · Άμυνα",
+        "openMail": "Άνοιγμα εφαρμογής αλληλογραφίας",
+        "editMessage": "Επεξεργασία μηνύματος"
+      },
+      "home": {
+        "affiliation": "Τμήμα Πληροφορικής, Ιόνιο Πανεπιστήμιο",
+        "heroLead": "Μεταδιδακτορικός ερευνητής στην κυβερνοασφάλεια. Σχεδιάζει παιγνιώδη μαθησιακά περιβάλλοντα, κυβερνοπεδία ασκήσεων (cyber ranges) και συστήματα εκπαίδευσης αμυνόμενων, ώστε οι άνθρωποι να μπορούν να",
+        "heroEmph": "παίζουν, να μαθαίνουν και να αμύνονται",
+        "aboutEyebrow": "Σχετικά",
+        "aboutTitle": "Έρευνα στο σημείο τομής ασφάλειας και μάθησης",
+        "aboutBody2Prefix": "Συνεργάζεται με το",
+        "aboutBody2Suffix": " και συμμετέχει σε ευρωπαϊκά προγράμματα Horizon που καλύπτουν κυβερνοάμυνα με ΤΝ, ασφάλεια στην υγεία και δίκτυα νέας γενιάς.",
+        "focusEyebrow": "Εστίαση",
+        "focusTitle": "Ερευνητικοί τομείς",
+        "scholarshipEyebrow": "Επιστημονικό έργο",
+        "scholarshipTitle": "Επιλεγμένες δημοσιεύσεις",
+        "systemsEyebrow": "Συστήματα",
+        "systemsTitle": "Επιλεγμένα έργα",
+        "euEyebrow": "Ευρωπαϊκά ερευνητικά προγράμματα",
+        "euTitle": "Συμμετοχή σε πρωτοβουλίες Horizon για την κυβερνοασφάλεια",
+        "ctaTitle": "Ανοιχτός σε ερευνητική συνεργασία, προσκλήσεις ομιλιών και αιτήματα διδακτορικής επίβλεψης.",
+        "stats": {
+          "citations": "Αναφορές",
+          "publications": "Δημοσιεύσεις",
+          "euProjects": "Έργα ΕΕ",
+          "phd": "Διδακτορικό"
+        }
+      },
+      "research": {
+        "eyebrow": "Έρευνα",
+        "title": "Κυβερνοασφάλεια που εκπαιδεύει τους αμυνόμενους να σκέπτονται.",
+        "description": "Έργο που καλύπτει τον σχεδιασμό προκλήσεων Capture the Flag, θεωρία μάθησης βασισμένης στο παιχνίδι, κυβερνοπεδία ασκήσεων ευθυγραμμισμένα με πλαίσια δεξιοτήτων, εξομοίωση αντιπάλου, καθώς και ασφάλεια στην υγεία και στα δίκτυα νέας γενιάς.",
+        "approach": "Προσέγγιση",
+        "approachTitle": "Από τη θεωρία σε ζωντανά περιβάλλοντα εκπαίδευσης",
+        "approachBody": "Το ερευνητικό πρόγραμμα αντιμετωπίζει την εκπαίδευση στην κυβερνοασφάλεια ως πρόβλημα επιστήμης σχεδιασμού: τα μαθησιακά αποτελέσματα πρέπει να είναι ρητά, τα περιβάλλοντα αναπαραγώγιμα και η αξιολόγηση να μετρά ανάπτυξη δεξιοτήτων—όχι μόνον εμπλοκή.",
+        "artefacts": "Τεχνουργήματα",
+        "artefactsTitle": "Ερευνητικά πρωτότυπα και πλατφόρμες",
+        "detailedProjects": "Αναλυτικές σελίδες έργων →",
+        "euHorizon": "EU Horizon",
+        "programmeTitle": "Συμμετοχή σε προγράμματα",
+        "programmeBody": "Συνεισφορές ως ανώτερος ερευνητής σε κυβερνοάμυνα με ΤΝ, ασφάλεια υγείας, νοημοσύνη αιχμής και διασυνδεδεμένα κυβερνοπεδία ασκήσεων.",
+        "pillars": [
+          {
+            "t": "Κονστρουκτιβιστική παιδαγωγική",
+            "d": "Μάθηση ιδιωτικότητας και ασφάλειας με βάση τον κονστρουκτιβισμό, δωμάτια απόδρασης και παιχνίδια εναλλακτικής πραγματικότητας."
+          },
+          {
+            "t": "Σχεδιασμός ευθυγραμμισμένος με NICE",
+            "d": "Κυβερνοπεδία ασκήσεων αντιστοιχισμένα σε ειδικότητες Protect & Defend για διαδρομές αναλυτών SOC."
+          },
+          {
+            "t": "Φορητές πλατφόρμες CTF",
+            "d": "Ασκήσεις επίθεσης–άμυνας που ιδρύματα μπορούν να φιλοξενήσουν χωρίς βαριά υποδομή."
+          },
+          {
+            "t": "Ρεαλισμός αντιπάλου",
+            "d": "Σενάρια τεκμηριωμένα με ATT&CK, μελέτες περίπτωσης rootkit και επικύρωση pentesting με υποστήριξη ΤΝ."
+          }
+        ]
+      },
+      "publications": {
+        "eyebrow": "Δημοσιεύσεις",
+        "title": "Αξιολογημένη έρευνα και επιστημονική παραγωγή.",
+        "descriptionPrefix": "Επιλογή άρθρων περιοδικών, εργασιών συνεδρίων, κεφαλαίων βιβλίων και της διδακτορικής διατριβής. Περίπου",
+        "descriptionSuffix": "+ αναφορές στο Google Scholar.",
+        "filters": {
+          "all": "Όλα",
+          "journal": "Περιοδικά",
+          "conference": "Συνέδρια",
+          "book": "Κεφάλαια βιβλίων",
+          "thesis": "Διατριβή"
+        },
+        "searchPlaceholder": "Αναζήτηση τίτλου, συγγραφέα, τόπου…",
+        "footerNote": "Για τον επίσημο κατάλογο αναφορών και τις μετρικές, επισκεφθείτε το Google Scholar ή το ResearchGate.",
+        "orcid": "ORCID"
+      },
+      "projects": {
+        "eyebrow": "Έργα",
+        "title": "Πλατφόρμες, πεδία ασκήσεων και πειραματικά συστήματα.",
+        "description": "Ερευνητικό λογισμικό και περιβάλλοντα εκπαίδευσης σχεδιασμένα για αναπαραγωγιμότητα, παιδαγωγική σαφήνεια και επιχειρησιακό ρεαλισμό—από ζωντανές αρένες phishing έως φορητά CTF και διασυνδεδεμένα κυβερνοπεδία ασκήσεων.",
+        "principle": "Κεντρική αρχή: «Η ενημερότητα πρέπει να μετατραπεί σε δεξιότητα που ασκείται επανειλημμένα.»",
+        "metrics": {
+          "scoring": "Διαστάσεις βαθμολόγησης",
+          "tiers": "Επίπεδα δυσκολίας",
+          "indicators": "Κατηγορίες δεικτών",
+          "achievements": "Επιτεύγματα",
+          "arenas": "Λειτουργίες αρένας",
+          "educator": "Ενότητες εκπαιδευτή"
+        },
+        "themes": [
+          {
+            "t": "Αναπαραγωγιμότητα",
+            "d": "Φορητές στοίβες, τεκμηριωμένες τοπολογίες και πακέτα σεναρίων που άλλα εργαστήρια μπορούν να αναπτύξουν εκ νέου."
+          },
+          {
+            "t": "Ευθυγράμμιση με εργατικό δυναμικό",
+            "d": "Μαθησιακά αποτελέσματα αντιστοιχισμένα σε ειδικότητες NICE και επιχειρησιακούς ρόλους SOC."
+          },
+          {
+            "t": "Ρεαλισμός πεδίου",
+            "d": "Μοντέλα απειλών υγείας (DICOM/IoMT), αυτοκινήτου και 5G/6G ενσωματωμένα στις ασκήσεις."
+          }
+        ]
+      },
+      "teaching": {
+        "eyebrow": "Διδασκαλία",
+        "title": "Μαθήματα που μετατρέπουν τη θεωρία σε αμυντική πρακτική.",
+        "description": "Διδασκαλία στο Τμήμα Πληροφορικής του Ιονίου Πανεπιστημίου—κρυπτογραφία, ασφάλεια συστημάτων, ψηφιακή εγκληματολογία και ανίχνευση κυβερνοεπιθέσεων, με έμφαση στη βιωματική μάθηση.",
+        "current": "Τρέχοντα μαθήματα",
+        "curriculum": "Πρόγραμμα σπουδών",
+        "philosophy": "Φιλοσοφία",
+        "philosophyTitle": "Παίζω. Μαθαίνω. Αμύνομαι.",
+        "philosophyBody": "Η διδασκαλία είναι αδιαχώριστη από την ερευνητική ατζέντα. Οι φοιτητές εμπλέκονται σε προκλήσεις CTF, εργαστήρια σε sandbox και ασκήσεις βασισμένες σε σενάρια, ώστε οι αφηρημένες έννοιες ασφάλειας να γίνονται επιχειρησιακές συνήθειες.",
+        "topics": "Θέματα εμπνευσμένα από την έρευνα",
+        "themesTitle": "Άξονες που διατρέχουν την αίθουσα",
+        "supervision": "Επίβλεψη και συνεργασία",
+        "supervisionBody": "Αιτήματα από προπτυχιακούς και μεταπτυχιακούς φοιτητές με ενδιαφέρον για σχεδιασμό CTF, κυβερνοπεδία ασκήσεων, παιδαγωγική ιδιωτικότητας, ασφάλεια υγείας ή δοκιμές ασφαλείας με ΤΝ είναι ευπρόσδεκτα. Παρακαλείται σύντομη δήλωση ερευνητικού ενδιαφέροντος.",
+        "pillars": [
+          {
+            "t": "Εργαστήρια βασισμένα σε προκλήσεις",
+            "d": "Εργασίες τύπου CTF με σαφή μαθησιακά αποτελέσματα, όχι μόνον flags."
+          },
+          {
+            "t": "Προφίλ χρήστη",
+            "d": "Προσαρμοστικές διαδρομές που σέβονται προϋπάρχουσες δεξιότητες και κίνητρα."
+          },
+          {
+            "t": "Κονστρουκτιβιστικός σχεδιασμός",
+            "d": "Οι εκπαιδευόμενοι χτίζουν νοητικά μοντέλα μέσω καθοδηγούμενης ανακάλυψης και αναστοχασμού."
+          },
+          {
+            "t": "Επιχειρησιακή πιστότητα",
+            "d": "Σενάρια προσανατολισμένα σε SOC, ροές εγκληματολογίας και τακτικές αντιπάλου."
+          }
+        ],
+        "levels": {
+          "undergrad": "Προπτυχιακό",
+          "graduate": "Μεταπτυχιακό / Προχωρημένο"
+        }
+      },
+      "about": {
+        "eyebrow": "Βιογραφικό",
+        "title": "Βιογραφία και ακαδημαϊκή διαδρομή.",
+        "description": "Από ρίζες full-stack μηχανικής σε ερευνητική σταδιοδρομία στην εκπαίδευση κυβερνοασφάλειας, τα κυβερνοπεδία ασκήσεων και τα ευρωπαϊκά συνεργατικά προγράμματα.",
+        "profile": "Προφίλ",
+        "education": "Εκπαίδευση",
+        "experience": "Επαγγελματική εμπειρία",
+        "identifiers": "Αναγνωριστικά",
+        "institution": "Ιδρυματική σελίδα"
+      },
+      "contact": {
+        "eyebrow": "Επικοινωνία",
+        "title": "Ξεκινήστε μια συνομιλία.",
+        "description": "Ερευνητική συνεργασία, προσκλήσεις ομιλιών, επίβλεψη φοιτητών ή αιτήματα Τύπου—στείλτε απευθείας μήνυμα ή συνδεθείτε στα δίκτυα παρακάτω.",
+        "email": "Ηλεκτρονική αλληλογραφία",
+        "emailNote": "Προτιμώμενο κανάλι για ακαδημαϊκή και ερευνητική αλληλογραφία. Παρακαλείται σύντομη γραμμή πλαισίου στο θέμα, όπου είναι δυνατόν.",
+        "social": "Κοινωνικά δίκτυα και προφίλ",
+        "affiliation": "Υπαγωγή",
+        "institution": "Ίδρυμα",
+        "location": "Τοποθεσία",
+        "also": "Επίσης",
+        "staffPage": "Σελίδα προσωπικού Ιονίου Πανεπιστημίου"
+      },
+      "profile": {
+        "name": "Δρ. Στυλιανός Καραγιάννης",
+        "shortName": "Σ. Καραγιάννης",
+        "title": "Μεταδιδακτορικός Ερευνητής · Κυβερνοασφάλεια",
+        "affiliation": "Τμήμα Πληροφορικής, Ιόνιο Πανεπιστήμιο",
+        "lab": "Εργαστήριο Δικτύων, Πολυμέσων και Συστημάτων Ασφαλείας (NMSLab)",
+        "location": "Κέρκυρα, Ελλάδα",
+        "bio": "Ο Δρ. Στυλιανός Καραγιάννης είναι Μεταδιδακτορικός Ερευνητής και Ακαδημαϊκός Υπότροφος στο Τμήμα Πληροφορικής του Ιονίου Πανεπιστημίου. Ολοκλήρωσε το διδακτορικό του στην Κυβερνοασφάλεια το 2022, με διατριβή στον συστηματικό σχεδιασμό, την ανάπτυξη και την αξιολόγηση παιγνιοποιημένων μαθησιακών περιβαλλόντων κυβερνοασφάλειας. Το έργο του συνδέει προκλήσεις Capture the Flag (CTF), μάθηση βασισμένη στο παιχνίδι, κυβερνοπεδία ασκήσεων (Cyber Ranges), εξομοίωση αντιπάλου και ψηφιακά δίδυμα—προάγοντας τον τρόπο με τον οποίο οι αμυνόμενοι εκπαιδεύονται έναντι πραγματικών απειλών.",
+        "bioExtended": "Κατέχει Μεταπτυχιακό Δίπλωμα Ειδίκευσης στα Πληροφοριακά Συστήματα (2017) από το Ιόνιο Πανεπιστήμιο και Πτυχίο / Δίπλωμα στην Επιστήμη Υπολογιστών, την Πληροφορική και τις Τηλεπικοινωνίες (2013) από το ΤΕΙ Λάρισας, Πανεπιστήμιο Θεσσαλίας. Πέραν της ακαδημίας, έχει διατελέσει Ανώτερος Ερευνητής σε πολλαπλά προγράμματα Horizon της ΕΕ με την PDMFC (Λισαβόνα), συνεισφέροντας στα AI4CYBER, DYNABIC, DAIS, CYBERSECPRO, SPHINX, AI4HEALTHSEC, MOORE4MEDICAL και NITRO. Διδάσκει Εφαρμοσμένη Κρυπτογραφία, Ασφάλεια Υπολογιστών και Προστασία Δεδομένων, καθώς και Ψηφιακή Εγκληματολογία και Ανίχνευση Κυβερνοεπιθέσεων."
+      },
+      "researchAreas": [
+        {
+          "id": "ctf",
+          "title": "Capture the Flag (CTF)",
+          "description": "Σχεδιασμός, προσαρμογή και αξιολόγηση προκλήσεων CTF ως δομημένων μαθησιακών περιβαλλόντων κυβερνοασφάλειας, συμπεριλαμβανομένων φορητών πλατφορμών επίθεσης–άμυνας όπως το PocketCTF."
+        },
+        {
+          "id": "gbl",
+          "title": "Μάθηση βασισμένη στο παιχνίδι και παιχνιδοποίηση",
+          "description": "Παιχνιδοποίηση και σοβαρά παιχνίδια με θεωρητική βάση για εκπαίδευση ασφάλειας και ιδιωτικότητας, θεμελιωμένα στην κονστρουκτιβιστική παιδαγωγική και στο προφίλ χρήστη."
+        },
+        {
+          "id": "cyber-ranges",
+          "title": "Κυβερνοπεδία ασκήσεων και ψηφιακά δίδυμα",
+          "description": "Κυβερνοπεδία ασκήσεων ευθυγραμμισμένα με NICE για ομάδες SOC, περιβάλλοντα εκπαίδευσης βασισμένα σε ψηφιακά δίδυμα και διασυνδεδεμένα πεδία 5G-IoT (NITRO)."
+        },
+        {
+          "id": "adversary",
+          "title": "Εξομοίωση αντιπάλου",
+          "description": "Ροές τεκμηρίωσης, εξομοίωσης και μετριασμού αντιστοιχισμένες στο ATT&CK (A-DEMO), δοκιμές διείσδυσης με ΤΝ και σενάρια red/blue για 5G/6G."
+        },
+        {
+          "id": "healthcare",
+          "title": "Ασφάλεια υγείας και IoMT",
+          "description": "Προσομοιώσεις επικοινωνίας DICOM, συλλογή καταγραφών Chidroid για έξυπνες ιατρικές συσκευές, k-ανωνυμία για κοινοποίηση δεδομένων υγείας και διαχείριση περιστατικών σε αλυσίδες εφοδιασμού υγείας."
+        },
+        {
+          "id": "privacy",
+          "title": "Εκπαίδευση ιδιωτικότητας και παιδαγωγική",
+          "description": "Παιδαγωγική ιδιωτικότητας πληροφοριών με βάση τον κονστρουκτιβισμό, παρεμβάσεις τύπου escape room, εγγραμματοσύνη αδειών κινητών και προγράμματα ευαισθητοποίησης με ARG."
+        }
+      ],
+      "education": [
+        {
+          "degree": "Διδακτορικό στην Κυβερνοασφάλεια",
+          "institution": "Ιόνιο Πανεπιστήμιο — Τμήμα Πληροφορικής",
+          "year": "2022",
+          "detail": "Διατριβή: Συστηματικός σχεδιασμός, ανάπτυξη και αξιολόγηση παιγνιοποιημένων μαθησιακών περιβαλλόντων κυβερνοασφάλειας. Επιβλέπων: Καθ. Εμμανουήλ Μαγκός."
+        },
+        {
+          "degree": "Μ.Δ.Ε. στα Πληροφοριακά Συστήματα",
+          "institution": "Ιόνιο Πανεπιστήμιο — Τμήμα Πληροφορικής",
+          "year": "2017",
+          "detail": "Εστίαση στην Πληροφορική και τα Πληροφοριακά Συστήματα."
+        },
+        {
+          "degree": "Πτυχίο / Δίπλωμα στην Επιστήμη Υπολογιστών, Πληροφορική και Τηλεπικοινωνίες",
+          "institution": "ΤΕΙ Λάρισας — Πανεπιστήμιο Θεσσαλίας",
+          "year": "2013",
+          "detail": "Προπτυχιακές σπουδές στην επιστήμη υπολογιστών και τη μηχανική τηλεπικοινωνιών."
+        }
+      ],
+      "experience": [
+        {
+          "role": "Μεταδιδακτορικός Ερευνητής και Ακαδημαϊκός Υπότροφος",
+          "org": "Ιόνιο Πανεπιστήμιο — Τμήμα Πληροφορικής / NMSLab",
+          "period": "2022 — σήμερα",
+          "location": "Κέρκυρα, Ελλάδα",
+          "points": [
+            "Έρευνα σε κυβερνοπεδία ασκήσεων, CTF, ψηφιακά δίδυμα, Μοντέλα Μεγάλης Γλώσσας στην κυβερνοασφάλεια και εξομοίωση αντιπάλου.",
+            "Διδασκαλία: Εφαρμοσμένη Κρυπτογραφία, Ασφάλεια Υπολογιστών και Προστασία Δεδομένων, Ψηφιακή Εγκληματολογία.",
+            "Ιδρυματική εκπροσώπηση σε έργα ΕΕ, συμπεριλαμβανομένου του NITRO (κυβερνοπεδίο 5G-IoT)."
+          ]
+        },
+        {
+          "role": "Ανώτερος Ερευνητής",
+          "org": "PDMFC",
+          "period": "2020 — 2025",
+          "location": "Λισαβόνα, Πορτογαλία",
+          "points": [
+            "Έρευνα Horizon ΕΕ: AI4CYBER, DYNABIC, DAIS, CYBERSECPRO, SPHINX, AI4HEALTHSEC, MOORE4MEDICAL.",
+            "Κυβερνοασφάλεια υγείας, καταγραφές IoMT (Chidroid), κοινοποίηση δεδομένων με διατήρηση ιδιωτικότητας.",
+            "Δοκιμές διείσδυσης με ΤΝ (Shennina) και αυτοματοποιημένες αγωγοί δοκιμών ασφαλείας."
+          ]
+        },
+        {
+          "role": "Ερευνητής Επιστήμονας",
+          "org": "Beyond Vision",
+          "period": "2019 — 2021",
+          "location": "Πορτογαλία",
+          "points": [
+            "Εφαρμοσμένη έρευνα σε εργαλεία κυβερνοασφάλειας και πειραματικές πλατφόρμες."
+          ]
+        }
+      ],
+      "courses": [
+        {
+          "code": "MO140",
+          "name": "Εφαρμοσμένη Κρυπτογραφία",
+          "levelKey": "graduate"
+        },
+        {
+          "code": "HY250",
+          "name": "Ασφάλεια Υπολογιστών και Προστασία Δεδομένων",
+          "levelKey": "undergrad"
+        },
+        {
+          "code": "MO260",
+          "name": "Ψηφιακή Εγκληματολογία και Ανίχνευση Κυβερνοεπιθέσεων",
+          "levelKey": "graduate"
+        }
+      ],
+      "projectsList": [
+        {
+          "name": "ZeroCrowd PhishGame",
+          "full": "Ζωντανή αρένα εκπαίδευσης προσομοίωσης phishing",
+          "role": "Δημιουργός · Επικεφαλής",
+          "description": "Παιγνιοποιημένη πλατφόρμα εκπαίδευσης κυβερνοασφάλειας που καλλιεργεί πραγματικές δεξιότητες αναγνώρισης phishing—όχι απλώς ενημερότητα. Οι αναλυτές εξετάζουν ρεαλιστικές προσομοιώσεις ηλεκτρονικής αλληλογραφίας σε πέντε κλιμακούμενα επίπεδα δυσκολίας, επισημαίνουν ύποπτα στοιχεία, αιτιολογούν την αξιολόγηση και εκδίδουν τελική κρίση phishing ή νόμιμο. Διατίθεται στα Αγγλικά και τα Ελληνικά· πρόσθετες γλώσσες κατόπιν αιτήματος.",
+          "highlights": [
+            "Δομημένη επισημείωση αποστολέα, θέματος και σώματος με ταξινόμηση ασφαλούς/κακόβουλου",
+            "Αξιολόγηση συλλογιστικής μέσω Μοντέλου Μεγάλης Γλώσσας ή ντετερμινιστικής βαθμολόγησης κάλυψης εννοιών",
+            "Εννέα επιτεύγματα, σύστημα προόδου πέντε επιπέδων και παγκόσμιος πίνακας κατάταξης top-50 XP",
+            "Πέντε διαστάσεις βαθμολόγησης · έξι κατηγορίες δεικτών · τρεις λειτουργίες αρένας · επτά ενότητες εκπαιδευτή",
+            "Δυναμική παραγωγή σεναρίων μέσω ΤΝ έναντι στατικής παραδοσιακής εκπαίδευσης ενημερότητας"
+          ]
+        },
+        {
+          "name": "DICOM Simulation",
+          "full": "Εργαστήριο κυβερνοασφάλειας ιατρικής απεικόνισης",
+          "role": "Επικεφαλής · GitHub",
+          "description": "Προσομοιωτής DICOM σε Python που αποστέλλει αρχεία .dcm από τοπικό φάκελο σε διακομιστή PACS με pynetdicom και pydicom. Υποστηρίζει δοκιμές κυβερνοασφάλειας αγωγών επικοινωνίας ιατρικής απεικόνισης, όπως περιγράφεται στην εργασία Applied Sciences 2023."
+        },
+        {
+          "name": "eHealth-DT",
+          "full": "Ψηφιακό δίδυμο για υπηρεσίες υγείας",
+          "role": "Επικεφαλής · GitHub",
+          "description": "Πρωτότυπο ψηφιακού διδύμου για υπηρεσίες υγείας—μοντελοποίηση κλινικών και υποδομικών συστατικών για ανάλυση ασφαλείας, προσομοίωση και πειραματισμό επιπέδου υπηρεσίας σε περιβάλλοντα eHealth."
+        },
+        {
+          "name": "NITRO",
+          "full": "Διασυνδεδεμένο κυβερνοπεδίο ασκήσεων 5G-IoT",
+          "role": "Ερευνητής / Συν-συγγραφέας",
+          "description": "Διασυνδεδεμένο κυβερνοπεδίο ασκήσεων που στοχεύει οικοσυστήματα 5G και IoT, επιτρέποντας ρεαλιστικά πολυτομεακά σενάρια εκπαίδευσης και αξιολόγησης για ασφάλεια δικτύων νέας γενιάς."
+        },
+        {
+          "name": "PocketCTF",
+          "full": "Φορητές ασκήσεις επίθεσης και άμυνας",
+          "role": "Κύριος συγγραφέας",
+          "description": "Πλήρως εξοπλισμένη προσέγγιση για φιλοξενία φορητών ασκήσεων κυβερνοασφάλειας επίθεσης–άμυνας, μειώνοντας το εμπόδιο πρακτικής ανάπτυξης CTF σε ακαδημαϊκά περιβάλλοντα."
+        },
+        {
+          "name": "Chidroid",
+          "full": "Συλλογή καταγραφών IoMT και ανάλυση ασφαλείας",
+          "role": "Κύριος συγγραφέας",
+          "description": "Εφαρμογή Android για ανάκτηση, συλλογή και διανομή καταγραφών από έξυπνες συσκευές υγείας, επιτρέποντας δημιουργία συνόλων δεδομένων και ανάλυση ασφαλείας προσανατολισμένη στην αιχμή για IoMT."
+        },
+        {
+          "name": "A-DEMO",
+          "full": "Τεκμηρίωση, εξομοίωση και μετριασμός ATT&CK",
+          "role": "Κύριος συγγραφέας",
+          "description": "Πλαίσιο ανάπτυξης και τεκμηρίωσης ρεαλιστικών σεναρίων κυβερνοεπίθεσης με αντιστοίχιση ATT&CK—επιδειχθέν μέσω μελέτης περίπτωσης rootkit για δομημένη τεκμηρίωση red team."
+        },
+        {
+          "name": "NICE-by-Design Cyber Range",
+          "full": "Κυβερνοπεδίο ασκήσεων για ομάδες SOC",
+          "role": "Κύριος συγγραφέας",
+          "description": "Κυβερνοπεδίο ασκήσεων σχεδιασμένο βάσει του πλαισίου NICE για εκπαίδευση αναλυτών SOC, καλύπτοντας ανάλυση άμυνας, υποστήριξη υποδομής και ειδικότητες αξιολόγησης ευπαθειών."
+        },
+        {
+          "name": "Shennina",
+          "full": "Δοκιμές διείσδυσης με τεχνητή νοημοσύνη",
+          "role": "Συν-συγγραφέας",
+          "description": "Από την προσομοίωση στην επικύρωση: ενσωμάτωση τεχνικών ΤΝ σε ροές δοκιμών διείσδυσης για επιτάχυνση της ανακάλυψης και βελτίωση της αναπαραγωγιμότητας των αξιολογήσεων ασφαλείας."
+        },
+        {
+          "name": "Digital Twin Cyber Range",
+          "full": "Περιβάλλον εκπαίδευσης αναλυτών SOC",
+          "role": "Συν-συγγραφέας",
+          "description": "Κυβερνοπεδίο ασκήσεων βασισμένο σε ψηφιακό δίδυμο, προσαρμοσμένο για αναλυτές Κέντρου Επιχειρήσεων Ασφαλείας, συνδυάζοντας ρεαλιστικά μοντέλα υποδομής με δομημένα σενάρια εκπαίδευσης."
+        }
+      ]
+    }
+  }
+}
