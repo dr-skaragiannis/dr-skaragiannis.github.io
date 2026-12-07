@@ -15,14 +15,38 @@
     "citations": 479
   },
   "euProgrammes": [
-    "AI4CYBER",
-    "DYNABIC",
-    "DAIS",
-    "CYBERSECPRO",
-    "SPHINX",
-    "AI4HEALTHSEC",
-    "MOORE4MEDICAL",
-    "NITRO"
+    {
+      "name": "AI4CYBER",
+      "url": "https://cordis.europa.eu/project/id/101070450"
+    },
+    {
+      "name": "DYNABIC",
+      "url": "https://cordis.europa.eu/project/id/101070455"
+    },
+    {
+      "name": "DAIS",
+      "url": "https://cordis.europa.eu/project/id/101007273"
+    },
+    {
+      "name": "CYBERSECPRO",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/projects-details/43152860/101083594"
+    },
+    {
+      "name": "SPHINX",
+      "url": "https://cordis.europa.eu/project/id/826183"
+    },
+    {
+      "name": "AI4HEALTHSEC",
+      "url": "https://cordis.europa.eu/project/id/883273"
+    },
+    {
+      "name": "MOORE4MEDICAL",
+      "url": "https://cordis.europa.eu/project/id/876190"
+    },
+    {
+      "name": "NITRO",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/projects-details/43152860/101145872"
+    }
   ],
   "projects": [
     {

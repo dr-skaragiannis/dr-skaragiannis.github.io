@@ -219,7 +219,7 @@ const featured = (t) => {
           </div>`;
 };
 
-const chips = () => `<div class="chips reveal">${C.euProgrammes.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>`;
+const chips = () => `<div class="chips reveal">${C.euProgrammes.map((x) => ext(x.url, `${esc(x.name)} <span aria-hidden="true">↗</span>`, "chip")).join("")}</div>`;
 
 const cta = (t, href) => `      <section class="cta">
         <div class="wrap reveal">
@@ -292,8 +292,8 @@ function pubChart(t) {
 }
 
 const marquee = () => {
-  const items = C.euProgrammes.map((x) => `<span class="marquee__item">${esc(x)}</span>`).join("");
-  return `<div class="marquee reveal"><div class="marquee__track">${items}<span aria-hidden="true" class="marquee__dup">${items}</span></div></div>`;
+  const items = C.euProgrammes.map((x) => ext(x.url, esc(x.name), "marquee__item")).join("");
+  return `<div class="marquee reveal"><div class="marquee__track">${items}<span aria-hidden="true" class="marquee__dup">${items.replaceAll("<a ", "<a tabindex=\"-1\" ")}</span></div></div>`;
 };
 
 const RENDER = {
