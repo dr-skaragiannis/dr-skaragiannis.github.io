@@ -155,6 +155,53 @@
       ]
     }
   ],
+  "rustCicflow": {
+    "github": "https://github.com/dr-skaragiannis/Rust-CICFlow",
+    "evaluation": "https://github.com/dr-skaragiannis/Rust-CICFlow/blob/main/Evaluation-Results.md",
+    "architecture": "https://github.com/dr-skaragiannis/Rust-CICFlow/blob/main/Architecture.md",
+    "race": [
+      {
+        "name": "Rust-CICFlow",
+        "seconds": 0.0729,
+        "rate": 686116,
+        "rust": true
+      },
+      {
+        "name": "Java CICFlowMeter v4.0",
+        "seconds": 1.0559,
+        "rate": 47355
+      },
+      {
+        "name": "Python cicflowmeter",
+        "seconds": 6.1,
+        "rate": 8200
+      }
+    ],
+    "memory": [
+      {
+        "name": "Java CICFlowMeter v4.0",
+        "mb": 170.48
+      },
+      {
+        "name": "Python cicflowmeter",
+        "mb": 96
+      },
+      {
+        "name": "Rust-CICFlow",
+        "mb": 5.72,
+        "rust": true
+      }
+    ],
+    "defcon": {
+      "rustSeconds": 700,
+      "pythonHours": 33,
+      "slices": [
+        145.3,
+        303.4,
+        222.1
+      ]
+    }
+  },
   "publications": [
     {
       "year": 2025,
@@ -777,7 +824,181 @@
           "role": "Co-author",
           "description": "A digital twin-based cyber range tailored for Security Operations Center analysts, combining realistic infrastructure models with structured training scenarios."
         }
-      ]
+      ],
+      "rust": {
+        "locale": "en-GB",
+        "eyebrow": "Flagship open-source tool",
+        "subtitle": "The flow extractor behind CIC-IDS2017 and CIC-IDS2018, rebuilt in Rust.",
+        "lead": "CICFlowMeter turns raw packet captures into the 84 flow features that a decade of intrusion-detection research is trained on. The original Java tool is slow, memory-hungry and crashes on modern Linux. Rust-CICFlow replaces it without changing your workflow and produces exactly the same features in a fraction of the time and memory.",
+        "evaluation": "Read the evaluation",
+        "architecture": "Architecture",
+        "kpis": [
+          {
+            "v": "145–303×",
+            "l": "faster than Python cicflowmeter on real DEF CON 26 traffic"
+          },
+          {
+            "v": "14.5–60.9×",
+            "l": "faster than the original Java CICFlowMeter"
+          },
+          {
+            "v": "5.7 MB",
+            "l": "peak memory for 50,000 packets, against 170.5 MB on the JVM"
+          },
+          {
+            "v": "84 / 84",
+            "l": "canonical features matching Java exactly (r = 1.000)"
+          }
+        ],
+        "terminal": {
+          "title": "DEF CON 26 CTF, full 49 GB capture",
+          "lines": [
+            "156,114,913 packets read",
+            "7,798,789 flows written, 84 features each",
+            "≈ 700 s wall-clock on one worker thread"
+          ]
+        },
+        "race": {
+          "title": "50,000 packets, replayed in real time",
+          "caption": "Wall-clock time to process the same 50,000-packet workload (500 interleaved TCP flows). Each bar fills at the speed the tool actually ran.",
+          "replay": "Replay",
+          "unit": "pkts/s"
+        },
+        "memory": {
+          "title": "Peak memory",
+          "caption": "Same workload. One block is 5.7 MB."
+        },
+        "defcon": {
+          "title": "A 49 GB capture of real attack traffic",
+          "body": "156.1 million packets from the DEF CON 26 capture-the-flag network, run end to end on a laptop with a single worker thread.",
+          "python": "≈ 33 h (extrapolated)",
+          "rust": "≈ 12 min",
+          "slicesTitle": "Speed-up on 200,000-packet slices of the capture",
+          "slices": [
+            "Start",
+            "Middle",
+            "End"
+          ]
+        },
+        "compare": {
+          "eyebrow": "Comparison",
+          "title": "Three implementations, side by side",
+          "cols": [
+            "Java CICFlowMeter v4.0",
+            "Python cicflowmeter",
+            "Rust-CICFlow"
+          ],
+          "rows": [
+            [
+              "Throughput",
+              "~47,355 pkts/s",
+              "~8,200 pkts/s",
+              "686,116 pkts/s"
+            ],
+            [
+              "Memory (50,000 packets)",
+              "170.5 MB",
+              "96.0 MB",
+              "5.7 MB"
+            ],
+            [
+              "Memory management",
+              "JVM garbage collection with stop-the-world pauses",
+              "Python garbage collector",
+              "Deterministic, no garbage collector"
+            ],
+            [
+              "Stability",
+              "jNetPcap (JNI) segfaults on modern kernels",
+              "Type and attribute crashes",
+              "Memory-safe Rust, no JNI layer"
+            ],
+            [
+              "Link layers decoded",
+              "Ethernet",
+              "Ethernet (via Scapy)",
+              "Ethernet, 802.1Q VLAN, QinQ, Linux SLL/SLL2, loopback, IPv4/IPv6"
+            ],
+            [
+              "Output formats",
+              "CSV",
+              "CSV",
+              "CSV, JSON, JSONL"
+            ],
+            [
+              "Feature fidelity",
+              "84 canonical features (the reference)",
+              "83 features, altered definitions",
+              "All 84, exact match with Java"
+            ]
+          ]
+        },
+        "pipeline": {
+          "eyebrow": "Architecture",
+          "title": "How it gets there",
+          "steps": [
+            {
+              "t": "Read and decode",
+              "d": "Packets are parsed in place, straight from the capture buffer, with no copies or heap allocations. VLAN and QinQ tags, Linux cooked captures, loopback, IPv4 and IPv6 are all handled."
+            },
+            {
+              "t": "Dispatch",
+              "d": "Each packet is routed to a worker by its flow key, so both directions of a conversation land on the same core and no locks are needed."
+            },
+            {
+              "t": "Track flows",
+              "d": "Every flow lives in a fixed-size record. Means and variances update one packet at a time (Welford's method), so no packet history is kept."
+            },
+            {
+              "t": "Write",
+              "d": "Finished flows pass through a bounded channel to CSV, JSON or JSONL writers, so disk I/O never stalls packet processing."
+            }
+          ]
+        },
+        "fidelity": {
+          "eyebrow": "Fidelity",
+          "title": "Speed only counts if the numbers stay the same",
+          "body": "Every model published on CIC-IDS2017 and CIC-IDS2018 expects these 84 columns with the same units and definitions. The popular Python port quietly changes four of them, which makes its output incomparable with the published benchmarks. Rust-CICFlow keeps the canonical definitions, and offers a --compat mode for bug-for-bug parity with the Java tool.",
+          "cols": [
+            "Feature",
+            "Canonical (Java, Rust)",
+            "Python port"
+          ],
+          "rows": [
+            [
+              "Packet length",
+              "TCP payload",
+              "Full Ethernet frame"
+            ],
+            [
+              "Flow expiry",
+              "120 s flow age",
+              "240 s inactivity"
+            ],
+            [
+              "Active / idle window",
+              "5 s",
+              "5 ms"
+            ],
+            [
+              "Variance",
+              "Sample (n − 1)",
+              "Population (n)"
+            ]
+          ],
+          "result": "On DEF CON 26 traffic this shows up as 53–62 of 76 feature groups disagreeing."
+        },
+        "extrasTitle": "Also included",
+        "extras": [
+          "Live capture with BPF filters",
+          "Parallel batch processing of PCAP directories",
+          "Python and Polars bindings",
+          "Rust library API",
+          "Docker and systemd deployment",
+          "One-command experiment replication",
+          "Open source"
+        ]
+      }
     },
     "el": {
       "nav": {
@@ -1171,7 +1392,181 @@
           "role": "Συν-συγγραφέας",
           "description": "Κυβερνοπεδίο ασκήσεων βασισμένο σε ψηφιακό δίδυμο, προσαρμοσμένο για αναλυτές Κέντρου Επιχειρήσεων Ασφαλείας, συνδυάζοντας ρεαλιστικά μοντέλα υποδομής με δομημένα σενάρια εκπαίδευσης."
         }
-      ]
+      ],
+      "rust": {
+        "locale": "el-GR",
+        "eyebrow": "Εργαλείο ανοιχτού κώδικα",
+        "subtitle": "Ο εξαγωγέας ροών πίσω από τα CIC-IDS2017 και CIC-IDS2018, ξαναχτισμένος σε Rust.",
+        "lead": "Το CICFlowMeter μετατρέπει τις καταγραφές πακέτων στα 84 χαρακτηριστικά ροής πάνω στα οποία εκπαιδεύεται μια δεκαετία έρευνας στην ανίχνευση εισβολών. Το αρχικό εργαλείο σε Java είναι αργό, απαιτεί πολλή μνήμη και καταρρέει σε σύγχρονα συστήματα Linux. Το Rust-CICFlow το αντικαθιστά χωρίς αλλαγές στη ροή εργασίας και παράγει ακριβώς τα ίδια χαρακτηριστικά σε κλάσμα του χρόνου και της μνήμης.",
+        "evaluation": "Αποτελέσματα αξιολόγησης",
+        "architecture": "Αρχιτεκτονική",
+        "kpis": [
+          {
+            "v": "145–303×",
+            "l": "ταχύτερο από το Python cicflowmeter σε πραγματική κίνηση του DEF CON 26"
+          },
+          {
+            "v": "14,5–60,9×",
+            "l": "ταχύτερο από το αρχικό Java CICFlowMeter"
+          },
+          {
+            "v": "5,7 MB",
+            "l": "μέγιστη μνήμη για 50.000 πακέτα, έναντι 170,5 MB στη JVM"
+          },
+          {
+            "v": "84 / 84",
+            "l": "κανονικά χαρακτηριστικά σε πλήρη ταύτιση με τη Java (r = 1,000)"
+          }
+        ],
+        "terminal": {
+          "title": "DEF CON 26 CTF, πλήρης καταγραφή 49 GB",
+          "lines": [
+            "156.114.913 πακέτα",
+            "7.798.789 ροές, 84 χαρακτηριστικά η καθεμία",
+            "≈ 700 s συνολικός χρόνος, ένα νήμα εργασίας"
+          ]
+        },
+        "race": {
+          "title": "50.000 πακέτα σε πραγματικό χρόνο",
+          "caption": "Χρόνος εκτέλεσης για το ίδιο φορτίο 50.000 πακέτων (500 διαπλεκόμενες ροές TCP). Κάθε μπάρα γεμίζει με την ταχύτητα που πραγματικά έτρεξε το εργαλείο.",
+          "replay": "Επανάληψη",
+          "unit": "πακ./s"
+        },
+        "memory": {
+          "title": "Μέγιστη μνήμη",
+          "caption": "Ίδιο φορτίο. Κάθε τετράγωνο αντιστοιχεί σε 5,7 MB."
+        },
+        "defcon": {
+          "title": "Καταγραφή 49 GB από πραγματική κίνηση επιθέσεων",
+          "body": "156,1 εκατομμύρια πακέτα από το δίκτυο του διαγωνισμού capture-the-flag του DEF CON 26, επεξεργασμένα από άκρη σε άκρη σε φορητό υπολογιστή με ένα μόνο νήμα εργασίας.",
+          "python": "≈ 33 ώρες (εκτίμηση)",
+          "rust": "≈ 12 λεπτά",
+          "slicesTitle": "Επιτάχυνση σε τμήματα 200.000 πακέτων της καταγραφής",
+          "slices": [
+            "Αρχή",
+            "Μέση",
+            "Τέλος"
+          ]
+        },
+        "compare": {
+          "eyebrow": "Σύγκριση",
+          "title": "Τρεις υλοποιήσεις, δίπλα δίπλα",
+          "cols": [
+            "Java CICFlowMeter v4.0",
+            "Python cicflowmeter",
+            "Rust-CICFlow"
+          ],
+          "rows": [
+            [
+              "Ρυθμός επεξεργασίας",
+              "~47.355 πακ./s",
+              "~8.200 πακ./s",
+              "686.116 πακ./s"
+            ],
+            [
+              "Μνήμη (50.000 πακέτα)",
+              "170,5 MB",
+              "96,0 MB",
+              "5,7 MB"
+            ],
+            [
+              "Διαχείριση μνήμης",
+              "Συλλογή απορριμμάτων JVM με παύσεις",
+              "Συλλέκτης απορριμμάτων Python",
+              "Ντετερμινιστική, χωρίς συλλέκτη απορριμμάτων"
+            ],
+            [
+              "Σταθερότητα",
+              "Σφάλματα segfault του jNetPcap (JNI) σε σύγχρονους πυρήνες",
+              "Σφάλματα τύπων και ιδιοτήτων",
+              "Ασφάλεια μνήμης της Rust, χωρίς στρώμα JNI"
+            ],
+            [
+              "Επίπεδα ζεύξης",
+              "Ethernet",
+              "Ethernet (μέσω Scapy)",
+              "Ethernet, 802.1Q VLAN, QinQ, Linux SLL/SLL2, loopback, IPv4/IPv6"
+            ],
+            [
+              "Μορφές εξόδου",
+              "CSV",
+              "CSV",
+              "CSV, JSON, JSONL"
+            ],
+            [
+              "Πιστότητα χαρακτηριστικών",
+              "84 κανονικά χαρακτηριστικά (αναφορά)",
+              "83 χαρακτηριστικά, τροποποιημένοι ορισμοί",
+              "Και τα 84, πλήρης ταύτιση με τη Java"
+            ]
+          ]
+        },
+        "pipeline": {
+          "eyebrow": "Αρχιτεκτονική",
+          "title": "Πώς το πετυχαίνει",
+          "steps": [
+            {
+              "t": "Ανάγνωση και αποκωδικοποίηση",
+              "d": "Τα πακέτα αναλύονται επί τόπου, απευθείας από τον buffer της καταγραφής, χωρίς αντιγραφές ή δεσμεύσεις μνήμης. Υποστηρίζονται ετικέτες VLAN και QinQ, Linux cooked captures, loopback, IPv4 και IPv6."
+            },
+            {
+              "t": "Κατανομή",
+              "d": "Κάθε πακέτο δρομολογείται σε νήμα με βάση το κλειδί της ροής του, ώστε και οι δύο κατευθύνσεις μιας συνομιλίας να καταλήγουν στον ίδιο πυρήνα χωρίς κλειδώματα."
+            },
+            {
+              "t": "Παρακολούθηση ροών",
+              "d": "Κάθε ροή καταλαμβάνει εγγραφή σταθερού μεγέθους. Μέσοι όροι και διασπορές ενημερώνονται πακέτο προς πακέτο (μέθοδος Welford), χωρίς να κρατείται ιστορικό πακέτων."
+            },
+            {
+              "t": "Εγγραφή",
+              "d": "Οι ολοκληρωμένες ροές περνούν από κανάλι περιορισμένης χωρητικότητας στους εγγραφείς CSV, JSON ή JSONL, ώστε η εγγραφή στον δίσκο να μην καθυστερεί ποτέ την επεξεργασία πακέτων."
+            }
+          ]
+        },
+        "fidelity": {
+          "eyebrow": "Πιστότητα",
+          "title": "Η ταχύτητα μετράει μόνο αν οι αριθμοί μένουν ίδιοι",
+          "body": "Κάθε μοντέλο που έχει δημοσιευτεί πάνω στα CIC-IDS2017 και CIC-IDS2018 περιμένει αυτές τις 84 στήλες με τις ίδιες μονάδες και τους ίδιους ορισμούς. Η δημοφιλής μεταφορά σε Python αλλάζει σιωπηλά τέσσερις από αυτούς, κάνοντας τα αποτελέσματά της μη συγκρίσιμα με τα δημοσιευμένα benchmarks. Το Rust-CICFlow διατηρεί τους κανονικούς ορισμούς και προσφέρει λειτουργία --compat για πλήρη ταύτιση με τη συμπεριφορά του εργαλείου Java.",
+          "cols": [
+            "Χαρακτηριστικό",
+            "Κανονικό (Java, Rust)",
+            "Μεταφορά Python"
+          ],
+          "rows": [
+            [
+              "Μήκος πακέτου",
+              "Ωφέλιμο φορτίο TCP",
+              "Ολόκληρο πλαίσιο Ethernet"
+            ],
+            [
+              "Λήξη ροής",
+              "120 s διάρκεια ροής",
+              "240 s αδράνεια"
+            ],
+            [
+              "Παράθυρο ενεργότητας / αδράνειας",
+              "5 s",
+              "5 ms"
+            ],
+            [
+              "Διασπορά",
+              "Δειγματική (n − 1)",
+              "Πληθυσμού (n)"
+            ]
+          ],
+          "result": "Στην κίνηση του DEF CON 26 αυτό εμφανίζεται ως διαφωνία σε 53–62 από τις 76 ομάδες χαρακτηριστικών."
+        },
+        "extrasTitle": "Περιλαμβάνονται επίσης",
+        "extras": [
+          "Ζωντανή καταγραφή με φίλτρα BPF",
+          "Παράλληλη επεξεργασία φακέλων PCAP",
+          "Διασύνδεση με Python και Polars",
+          "Βιβλιοθήκη Rust (API)",
+          "Εγκατάσταση με Docker και systemd",
+          "Αναπαραγωγή πειραμάτων με μία εντολή",
+          "Ανοιχτός κώδικας"
+        ]
+      }
     }
   }
 }

@@ -176,6 +176,138 @@
           </div>
         </div>
       </section>
+      <section class="section rcf" id="rust-cicflow" aria-labelledby="rcf-title">
+        <div class="wrap">
+          <div class="rcf__head">
+            <div class="reveal">
+              <span class="eyebrow">Flagship open-source tool</span>
+              <h2 class="rcf__title" id="rcf-title">Rust-CICFlow</h2>
+              <p class="rcf__sub">The flow extractor behind CIC-IDS2017 and CIC-IDS2018, rebuilt in Rust.</p>
+              <p class="rcf__lead">CICFlowMeter turns raw packet captures into the 84 flow features that a decade of intrusion-detection research is trained on. The original Java tool is slow, memory-hungry and crashes on modern Linux. Rust-CICFlow replaces it without changing your workflow and produces exactly the same features in a fraction of the time and memory.</p>
+              <div class="btn-row">
+                <a class="btn btn--solid" href="https://github.com/dr-skaragiannis/Rust-CICFlow" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+                <a class="btn" href="https://github.com/dr-skaragiannis/Rust-CICFlow/blob/main/Evaluation-Results.md" target="_blank" rel="noopener">Read the evaluation</a>
+                <a class="btn" href="https://github.com/dr-skaragiannis/Rust-CICFlow/blob/main/Architecture.md" target="_blank" rel="noopener">Architecture</a>
+              </div>
+            </div>
+            <figure class="term reveal">
+              <figcaption class="term__bar"><i></i><i></i><i></i><span>DEF CON 26 CTF, full 49 GB capture</span></figcaption>
+              <pre><code><span class="term__p">$</span> cicflowmeter -r defcon26-ctf.pcapng -o ./flows \
+    --format csv --threads 1 --min-packets 2
+<span class="term__c"># 156,114,913 packets read</span>
+<span class="term__c"># 7,798,789 flows written, 84 features each</span>
+<span class="term__c"># ≈ 700 s wall-clock on one worker thread</span></code></pre>
+            </figure>
+          </div>
+          <div class="rcf__kpis">
+            <div class="rcf__kpi reveal"><div class="rcf__kpi-v">145–303×</div><p>faster than Python cicflowmeter on real DEF CON 26 traffic</p></div>
+            <div class="rcf__kpi reveal"><div class="rcf__kpi-v">14.5–60.9×</div><p>faster than the original Java CICFlowMeter</p></div>
+            <div class="rcf__kpi reveal"><div class="rcf__kpi-v">5.7 MB</div><p>peak memory for 50,000 packets, against 170.5 MB on the JVM</p></div>
+            <div class="rcf__kpi reveal"><div class="rcf__kpi-v">84 / 84</div><p>canonical features matching Java exactly (r = 1.000)</p></div>
+          </div>
+          <figure class="race reveal" data-race>
+            <figcaption class="race__cap">
+              <div><h3>50,000 packets, replayed in real time</h3><p>Wall-clock time to process the same 50,000-packet workload (500 interleaved TCP flows). Each bar fills at the speed the tool actually ran.</p></div>
+              <button class="btn race__replay" type="button" data-race-replay hidden>Replay</button>
+            </figcaption>
+            <div class="race__lanes">
+              <div class="race__lane is-rust" data-t="0.0729">
+                <div class="race__meta"><span class="race__name">Rust-CICFlow</span><span class="race__rate">686,116 pkts/s</span></div>
+                <div class="race__track"><div class="race__fill"></div></div>
+                <span class="race__time">0.073 s</span>
+              </div>
+              <div class="race__lane" data-t="1.0559">
+                <div class="race__meta"><span class="race__name">Java CICFlowMeter v4.0</span><span class="race__rate">47,355 pkts/s</span></div>
+                <div class="race__track"><div class="race__fill"></div></div>
+                <span class="race__time">1.056 s</span>
+              </div>
+              <div class="race__lane" data-t="6.1">
+                <div class="race__meta"><span class="race__name">Python cicflowmeter</span><span class="race__rate">8,200 pkts/s</span></div>
+                <div class="race__track"><div class="race__fill"></div></div>
+                <span class="race__time">6.100 s</span>
+              </div>
+            </div>
+          </figure>
+          <div class="rcf__pair">
+            <figure class="rcf-panel reveal">
+              <h3>Peak memory</h3>
+              <p class="rcf-panel__cap">Same workload. One block is 5.7 MB.</p>
+              <div class="mem">
+                <div class="mem__row">
+                  <div class="mem__meta"><span>Java CICFlowMeter v4.0</span><strong>170.5 MB</strong></div>
+                  <div class="mem__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="mem__row">
+                  <div class="mem__meta"><span>Python cicflowmeter</span><strong>96.0 MB</strong></div>
+                  <div class="mem__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="mem__row is-rust">
+                  <div class="mem__meta"><span>Rust-CICFlow</span><strong>5.7 MB</strong></div>
+                  <div class="mem__blocks" aria-hidden="true"><i></i></div>
+                </div>
+              </div>
+            </figure>
+            <figure class="rcf-panel reveal">
+              <h3>A 49 GB capture of real attack traffic</h3>
+              <p class="rcf-panel__cap">156.1 million packets from the DEF CON 26 capture-the-flag network, run end to end on a laptop with a single worker thread.</p>
+              <div class="dc">
+                <div class="dc__row"><div class="mem__meta"><span>Python cicflowmeter</span><strong>≈ 33 h (extrapolated)</strong></div><div class="dc__track"><div class="dc__fill" style="width:100%"></div></div></div>
+                <div class="dc__row is-rust"><div class="mem__meta"><span>Rust-CICFlow</span><strong>≈ 12 min</strong></div><div class="dc__track"><div class="dc__fill" style="width:0.59%"></div></div></div>
+              </div>
+              <p class="dc__sub">Speed-up on 200,000-packet slices of the capture</p>
+              <div class="dc__slices">
+                <div class="dc__slice"><span>Start</span><div class="dc__mini"><div style="width:47.9%"></div></div><strong>145×</strong></div>
+                <div class="dc__slice"><span>Middle</span><div class="dc__mini"><div style="width:100.0%"></div></div><strong>303×</strong></div>
+                <div class="dc__slice"><span>End</span><div class="dc__mini"><div style="width:73.2%"></div></div><strong>222×</strong></div>
+              </div>
+            </figure>
+          </div>
+          <div class="rcf__block">
+            <div class="section__head reveal">
+            <div><span class="eyebrow">Comparison</span><h2 class="section__title">Three implementations, side by side</h2></div>
+            
+          </div>
+            <div class="rcf-scroll reveal" role="region" aria-label="Three implementations, side by side" tabindex="0">
+              <table class="rcf-compare">
+              <thead><tr><th scope="col"></th><th scope="col">Java CICFlowMeter v4.0</th><th scope="col">Python cicflowmeter</th><th scope="col" class="is-rust">Rust-CICFlow</th></tr></thead>
+              <tbody><tr><th scope="row">Throughput</th><td>~47,355 pkts/s</td><td>~8,200 pkts/s</td><td class="is-rust">686,116 pkts/s</td></tr><tr><th scope="row">Memory (50,000 packets)</th><td>170.5 MB</td><td>96.0 MB</td><td class="is-rust">5.7 MB</td></tr><tr><th scope="row">Memory management</th><td>JVM garbage collection with stop-the-world pauses</td><td>Python garbage collector</td><td class="is-rust">Deterministic, no garbage collector</td></tr><tr><th scope="row">Stability</th><td>jNetPcap (JNI) segfaults on modern kernels</td><td>Type and attribute crashes</td><td class="is-rust">Memory-safe Rust, no JNI layer</td></tr><tr><th scope="row">Link layers decoded</th><td>Ethernet</td><td>Ethernet (via Scapy)</td><td class="is-rust">Ethernet, 802.1Q VLAN, QinQ, Linux SLL/SLL2, loopback, IPv4/IPv6</td></tr><tr><th scope="row">Output formats</th><td>CSV</td><td>CSV</td><td class="is-rust">CSV, JSON, JSONL</td></tr><tr><th scope="row">Feature fidelity</th><td>84 canonical features (the reference)</td><td>83 features, altered definitions</td><td class="is-rust">All 84, exact match with Java</td></tr></tbody>
+            </table>
+            </div>
+          </div>
+          <div class="rcf__block">
+            <div class="section__head reveal">
+            <div><span class="eyebrow">Architecture</span><h2 class="section__title">How it gets there</h2></div>
+            
+          </div>
+            <ol class="pipe">
+              <li class="pipe__step reveal"><span class="pipe__num">01</span><h3>Read and decode</h3><p>Packets are parsed in place, straight from the capture buffer, with no copies or heap allocations. VLAN and QinQ tags, Linux cooked captures, loopback, IPv4 and IPv6 are all handled.</p></li>
+              <li class="pipe__step reveal"><span class="pipe__num">02</span><h3>Dispatch</h3><p>Each packet is routed to a worker by its flow key, so both directions of a conversation land on the same core and no locks are needed.</p></li>
+              <li class="pipe__step reveal"><span class="pipe__num">03</span><h3>Track flows</h3><p>Every flow lives in a fixed-size record. Means and variances update one packet at a time (Welford&#39;s method), so no packet history is kept.</p></li>
+              <li class="pipe__step reveal"><span class="pipe__num">04</span><h3>Write</h3><p>Finished flows pass through a bounded channel to CSV, JSON or JSONL writers, so disk I/O never stalls packet processing.</p></li>
+            </ol>
+          </div>
+          <div class="rcf__block split">
+            <div class="reveal">
+              <span class="eyebrow">Fidelity</span>
+              <h2 class="section__title">Speed only counts if the numbers stay the same</h2>
+            </div>
+            <div class="reveal">
+              <div class="prose"><p>Every model published on CIC-IDS2017 and CIC-IDS2018 expects these 84 columns with the same units and definitions. The popular Python port quietly changes four of them, which makes its output incomparable with the published benchmarks. Rust-CICFlow keeps the canonical definitions, and offers a <code>--compat</code> mode for bug-for-bug parity with the Java tool.</p></div>
+              <div class="rcf-scroll" role="region" aria-label="Fidelity" tabindex="0">
+                <table class="rcf-dev">
+              <thead><tr><th scope="col">Feature</th><th scope="col">Canonical (Java, Rust)</th><th scope="col">Python port</th></tr></thead>
+              <tbody><tr><th scope="row">Packet length</th><td>TCP payload</td><td>Full Ethernet frame</td></tr><tr><th scope="row">Flow expiry</th><td>120 s flow age</td><td>240 s inactivity</td></tr><tr><th scope="row">Active / idle window</th><td>5 s</td><td>5 ms</td></tr><tr><th scope="row">Variance</th><td>Sample (n − 1)</td><td>Population (n)</td></tr></tbody>
+            </table>
+              </div>
+              <p class="rcf__result">On DEF CON 26 traffic this shows up as 53–62 of 76 feature groups disagreeing.</p>
+            </div>
+          </div>
+          <div class="rcf__extras reveal">
+            <span class="eyebrow">Also included</span>
+            <div class="tags"><span class="tag">Live capture with BPF filters</span><span class="tag">Parallel batch processing of PCAP directories</span><span class="tag">Python and Polars bindings</span><span class="tag">Rust library API</span><span class="tag">Docker and systemd deployment</span><span class="tag">One-command experiment replication</span><span class="tag">Open source</span></div>
+          </div>
+        </div>
+      </section>
       <section class="section section--soft">
         <div class="wrap">
           <div class="section__head reveal">
@@ -230,7 +362,7 @@
               <p>A gamified cybersecurity education platform that trains genuine phishing-recognition skills—not merely awareness. Analysts examine realistic email simulations across five escalating difficulty tiers, annotate suspicious elements, justify assessments, and issue a final phishing-or-legitimate judgment. Available in English and Greek; additional languages on request.</p>
               <div class="btn-row">
                 <a class="btn btn--solid" href="https://dr-skaragiannis.github.io/ZeroCrowd-PhishGame/" target="_blank" rel="noopener">Launch live demo <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn" href="https://github.com/dr-skaragiannis/ZeroCrowd-PhishGame" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+                
               </div>
             </div>
             <ul><li>Structured annotation of sender, subject, and body with safe/malicious classification</li><li>Reasoning assessed via LLM or deterministic concept-coverage scoring</li><li>Nine achievements, five-tier progression, and global top-50 XP leaderboard</li><li>Five scoring dimensions · six indicator categories · three arena modes · seven educator sections</li><li>Dynamic scenario generation through LLM vs. static traditional awareness training</li></ul>

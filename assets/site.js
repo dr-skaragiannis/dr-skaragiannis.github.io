@@ -64,4 +64,45 @@
     });
     if (search) search.addEventListener("input", apply);
   }
+  // Rust-CICFlow race: each bar fills over the tool's measured wall-clock time
+  var race = document.querySelector("[data-race]");
+  if (race && window.requestAnimationFrame) {
+    var lanes = Array.prototype.slice.call(race.querySelectorAll("[data-t]"));
+    var replay = race.querySelector("[data-race-replay]");
+    var fmt = new Intl.NumberFormat(root.lang === "el" ? "el-GR" : "en-GB", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    var running = false;
+    var draw = function (s) {
+      var busy = false;
+      lanes.forEach(function (l) {
+        var t = parseFloat(l.getAttribute("data-t"));
+        var p = Math.min(s / t, 1);
+        l.querySelector(".race__fill").style.transform = "scaleX(" + p + ")";
+        l.querySelector(".race__time").textContent = fmt.format(Math.min(s, t)) + " s";
+        l.classList.toggle("is-done", p === 1);
+        if (p < 1) busy = true;
+      });
+      return busy;
+    };
+    var run = function () {
+      if (running) return;
+      running = true;
+      var start = null;
+      var tick = function (now) {
+        if (start === null) start = now;
+        if (draw((now - start) / 1000)) requestAnimationFrame(tick);
+        else running = false;
+      };
+      draw(0);
+      setTimeout(function () { requestAnimationFrame(tick); }, 500);
+    };
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (replay) { replay.hidden = false; replay.addEventListener("click", run); }
+    if (!still && "IntersectionObserver" in window) {
+      draw(0);
+      var ro = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { ro.disconnect(); run(); }
+      }, { threshold: 0.5 });
+      ro.observe(race);
+    }
+  }
 })();

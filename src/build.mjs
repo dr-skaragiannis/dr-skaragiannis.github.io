@@ -200,7 +200,7 @@ const projectCard = (t, i) => {
             </article>`;
 };
 
-const featured = (t) => {
+const featured = (t, showRepo = true) => {
   const i = C.projects.findIndex((p) => p.featured);
   const p = C.projects[i];
   const c = t.projectsList[i];
@@ -212,7 +212,7 @@ const featured = (t) => {
               <p>${esc(c.description)}</p>
               <div class="btn-row">
                 ${ext(p.demo, `${esc(t.common.launchDemo)} ${arrow}`, "btn btn--solid")}
-                ${ext(p.github, `${ICON.github.replace("<svg", '<svg width="18" height="18"')} ${esc(t.common.viewGithub)}`, "btn")}
+                ${showRepo ? ext(p.github, `${ICON.github.replace("<svg", '<svg width="18" height="18"')} ${esc(t.common.viewGithub)}`, "btn") : ""}
               </div>
             </div>
             <ul>${(c.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
@@ -296,6 +296,113 @@ const marquee = () => {
   return `<div class="marquee reveal"><div class="marquee__track">${items}<span aria-hidden="true" class="marquee__dup">${items.replaceAll("<a ", "<a tabindex=\"-1\" ")}</span></div></div>`;
 };
 
+// Rust-CICFlow spotlight (home page). Numbers come from the repo's Evaluation-Results.md.
+function rustSection(t) {
+  const R = C.rustCicflow;
+  const r = t.rust;
+  const num = (n, d = 0) => new Intl.NumberFormat(r.locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+  const unitMb = R.memory[R.memory.length - 1].mb;
+  const peakSlice = Math.max(...R.defcon.slices);
+  const rustShare = (R.defcon.rustSeconds / (R.defcon.pythonHours * 3600)) * 100;
+  const table = (cols, rows, cls = "") => `<table class="${cls}">
+              <thead><tr>${cols.map((c, i) => `<th scope="col"${i === cols.length - 1 && cls.includes("rcf-compare") ? ' class="is-rust"' : ""}>${esc(c)}</th>`).join("")}</tr></thead>
+              <tbody>${rows.map((row) => `<tr>${row.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${i === row.length - 1 && cls.includes("rcf-compare") ? ' class="is-rust"' : ""}>${esc(c)}</td>`)).join("")}</tr>`).join("")}</tbody>
+            </table>`;
+
+  return `      <section class="section rcf" id="rust-cicflow" aria-labelledby="rcf-title">
+        <div class="wrap">
+          <div class="rcf__head">
+            <div class="reveal">
+              <span class="eyebrow">${esc(r.eyebrow)}</span>
+              <h2 class="rcf__title" id="rcf-title">Rust-CICFlow</h2>
+              <p class="rcf__sub">${esc(r.subtitle)}</p>
+              <p class="rcf__lead">${esc(r.lead)}</p>
+              <div class="btn-row">
+                ${ext(R.github, `${ICON.github.replace("<svg", '<svg width="18" height="18"')} ${esc(t.common.viewGithub)}`, "btn btn--solid")}
+                ${ext(R.evaluation, esc(r.evaluation), "btn")}
+                ${ext(R.architecture, esc(r.architecture), "btn")}
+              </div>
+            </div>
+            <figure class="term reveal">
+              <figcaption class="term__bar"><i></i><i></i><i></i><span>${esc(r.terminal.title)}</span></figcaption>
+              <pre><code><span class="term__p">$</span> cicflowmeter -r defcon26-ctf.pcapng -o ./flows \\
+    --format csv --threads 1 --min-packets 2
+${r.terminal.lines.map((l) => `<span class="term__c"># ${esc(l)}</span>`).join("\n")}</code></pre>
+            </figure>
+          </div>
+          <div class="rcf__kpis">
+            ${r.kpis.map((k) => `<div class="rcf__kpi reveal"><div class="rcf__kpi-v">${esc(k.v)}</div><p>${esc(k.l)}</p></div>`).join("\n            ")}
+          </div>
+          <figure class="race reveal" data-race>
+            <figcaption class="race__cap">
+              <div><h3>${esc(r.race.title)}</h3><p>${esc(r.race.caption)}</p></div>
+              <button class="btn race__replay" type="button" data-race-replay hidden>${esc(r.race.replay)}</button>
+            </figcaption>
+            <div class="race__lanes">
+              ${R.race.map((l) => `<div class="race__lane${l.rust ? " is-rust" : ""}" data-t="${l.seconds}">
+                <div class="race__meta"><span class="race__name">${esc(l.name)}</span><span class="race__rate">${num(l.rate)} ${esc(r.race.unit)}</span></div>
+                <div class="race__track"><div class="race__fill"></div></div>
+                <span class="race__time">${num(l.seconds, 3)} s</span>
+              </div>`).join("\n              ")}
+            </div>
+          </figure>
+          <div class="rcf__pair">
+            <figure class="rcf-panel reveal">
+              <h3>${esc(r.memory.title)}</h3>
+              <p class="rcf-panel__cap">${esc(r.memory.caption)}</p>
+              <div class="mem">
+                ${R.memory.map((m) => `<div class="mem__row${m.rust ? " is-rust" : ""}">
+                  <div class="mem__meta"><span>${esc(m.name)}</span><strong>${num(m.mb, 1)} MB</strong></div>
+                  <div class="mem__blocks" aria-hidden="true">${"<i></i>".repeat(Math.max(1, Math.round(m.mb / unitMb)))}</div>
+                </div>`).join("\n                ")}
+              </div>
+            </figure>
+            <figure class="rcf-panel reveal">
+              <h3>${esc(r.defcon.title)}</h3>
+              <p class="rcf-panel__cap">${esc(r.defcon.body)}</p>
+              <div class="dc">
+                <div class="dc__row"><div class="mem__meta"><span>Python cicflowmeter</span><strong>${esc(r.defcon.python)}</strong></div><div class="dc__track"><div class="dc__fill" style="width:100%"></div></div></div>
+                <div class="dc__row is-rust"><div class="mem__meta"><span>Rust-CICFlow</span><strong>${esc(r.defcon.rust)}</strong></div><div class="dc__track"><div class="dc__fill" style="width:${rustShare.toFixed(2)}%"></div></div></div>
+              </div>
+              <p class="dc__sub">${esc(r.defcon.slicesTitle)}</p>
+              <div class="dc__slices">
+                ${R.defcon.slices.map((s, i) => `<div class="dc__slice"><span>${esc(r.defcon.slices[i])}</span><div class="dc__mini"><div style="width:${((s / peakSlice) * 100).toFixed(1)}%"></div></div><strong>${num(Math.round(s))}×</strong></div>`).join("\n                ")}
+              </div>
+            </figure>
+          </div>
+          <div class="rcf__block">
+            ${sectionHead(r.compare.eyebrow, r.compare.title)}
+            <div class="rcf-scroll reveal" role="region" aria-label="${esc(r.compare.title)}" tabindex="0">
+              ${table(["", ...r.compare.cols], r.compare.rows, "rcf-compare")}
+            </div>
+          </div>
+          <div class="rcf__block">
+            ${sectionHead(r.pipeline.eyebrow, r.pipeline.title)}
+            <ol class="pipe">
+              ${r.pipeline.steps.map((s, i) => `<li class="pipe__step reveal"><span class="pipe__num">${pad(i)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("\n              ")}
+            </ol>
+          </div>
+          <div class="rcf__block split">
+            <div class="reveal">
+              <span class="eyebrow">${esc(r.fidelity.eyebrow)}</span>
+              <h2 class="section__title">${esc(r.fidelity.title)}</h2>
+            </div>
+            <div class="reveal">
+              <div class="prose"><p>${esc(r.fidelity.body).replace("--compat", "<code>--compat</code>")}</p></div>
+              <div class="rcf-scroll" role="region" aria-label="${esc(r.fidelity.eyebrow)}" tabindex="0">
+                ${table(r.fidelity.cols, r.fidelity.rows, "rcf-dev")}
+              </div>
+              <p class="rcf__result">${esc(r.fidelity.result)}</p>
+            </div>
+          </div>
+          <div class="rcf__extras reveal">
+            <span class="eyebrow">${esc(r.extrasTitle)}</span>
+            <div class="tags">${r.extras.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>
+          </div>
+        </div>
+      </section>`;
+}
+
 const RENDER = {
   home(t, href) {
     const pubs = [...C.publications].sort((a, b) => b.year - a.year).slice(0, 5);
@@ -327,6 +434,7 @@ const RENDER = {
           </div>
         </div>
       </section>
+${rustSection(t)}
       <section class="section section--soft">
         <div class="wrap">
           ${sectionHead(t.home.focusEyebrow, t.home.focusTitle, `<a class="link-arrow" href="${href("research")}">${esc(t.common.viewAll)}</a>`)}
@@ -338,7 +446,7 @@ const RENDER = {
       <section class="section">
         <div class="wrap">
           ${sectionHead(t.home.systemsEyebrow, t.home.systemsTitle, `<a class="link-arrow" href="${href("projects")}">${esc(t.common.allProjects)}</a>`)}
-          ${featured(t)}
+          ${featured(t, false)}
           <div class="grid grid--3" style="margin-top:16px">
             ${selected.map((i) => projectCard(t, i)).join("\n            ")}
           </div>
