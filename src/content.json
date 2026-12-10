@@ -202,6 +202,203 @@
       ]
     }
   },
+  "repositories": [
+    {
+      "name": "DFIR101-Digital-Forensics-and-Incident-Response",
+      "url": "https://github.com/dr-skaragiannis/DFIR101-Digital-Forensics-and-Incident-Response",
+      "language": "Python",
+      "description": ""
+    },
+    {
+      "name": "Cybersecurity101",
+      "url": "https://github.com/dr-skaragiannis/Cybersecurity101",
+      "language": "",
+      "description": "CTF and Cybersecurity Labs. Hands-on, lab-first, educational use only.",
+      "site": "https://dr-skaragiannis.github.io/Cybersecurity101/"
+    },
+    {
+      "name": "Rust-CICFlow",
+      "url": "https://github.com/dr-skaragiannis/Rust-CICFlow",
+      "language": "Rust",
+      "description": "Rust-CICFlow: A high-performance, memory-safe, zero-copy network traffic flow feature generator and PCAP/PCAPNG analyzer rebuilt from the ground up in pure Rust."
+    },
+    {
+      "name": "Nmap-Me",
+      "url": "https://github.com/dr-skaragiannis/Nmap-Me",
+      "language": "TypeScript",
+      "description": "NmapLab: a gamified Nmap and blue-team CTF lab (English/Greek). Scan scanme.nmap.org, write Suricata rules, respond to the incident.",
+      "site": "https://dr-skaragiannis.github.io/Nmap-Me/"
+    },
+    {
+      "name": "simplest-sast-beginners",
+      "url": "https://github.com/dr-skaragiannis/simplest-sast-beginners",
+      "language": "Python",
+      "description": "Beginner SAST exercise: CodeQL on the original simplest-sast-vulnerable code"
+    },
+    {
+      "name": "simplest-sast-vulnerable-lab",
+      "url": "https://github.com/dr-skaragiannis/simplest-sast-vulnerable-lab",
+      "language": "Python",
+      "description": "SAST lab: CodeQL analysis of plexicus/simplest-sast-vulnerable (educational, intentionally vulnerable)"
+    },
+    {
+      "name": "Thesis",
+      "url": "https://github.com/dr-skaragiannis/Thesis",
+      "language": "",
+      "description": "Οδηγίες εκπόνησης πτυχιακής εργασίας, διαθέσιμα θέματα (01–36) και πρότυπο LaTeX — Τμήμα Πληροφορικής, Ιόνιο Πανεπιστήμιο",
+      "site": "https://dr-skaragiannis.github.io/Thesis/"
+    },
+    {
+      "name": "NextGen-Cybersecurity-Presentation",
+      "url": "https://github.com/dr-skaragiannis/NextGen-Cybersecurity-Presentation",
+      "language": "HTML",
+      "description": "",
+      "site": "https://dr-skaragiannis.github.io/NextGen-Cybersecurity-Presentation/"
+    },
+    {
+      "name": "CTF-Crawler-Datasets",
+      "url": "https://github.com/dr-skaragiannis/CTF-Crawler-Datasets",
+      "language": "",
+      "description": ""
+    },
+    {
+      "name": "CTF-Crawler",
+      "url": "https://github.com/dr-skaragiannis/CTF-Crawler",
+      "language": "Rust",
+      "description": "Records CTF attacks: live pcaps + terminal sessions on Kali, and victim log collection over SSH (Rust)"
+    },
+    {
+      "name": "Cybersecurity101-page",
+      "url": "https://github.com/dr-skaragiannis/Cybersecurity101-page",
+      "language": "TypeScript",
+      "description": ""
+    },
+    {
+      "name": "Cybersecurity101-Labs",
+      "url": "https://github.com/dr-skaragiannis/Cybersecurity101-Labs",
+      "language": "JavaScript",
+      "description": "Cybersecurity 101 lab guides compiled to a static HTML site (GitHub Pages, EN + ΕΛ)",
+      "site": "https://dr-skaragiannis.github.io/Cybersecurity101-Labs/"
+    },
+    {
+      "name": "ZeroCrowd-Labs",
+      "url": "https://github.com/dr-skaragiannis/ZeroCrowd-Labs",
+      "language": "PHP",
+      "description": "Lab materials and exercises for the ZeroCrowd / GameHack CTF platform"
+    },
+    {
+      "name": "Cybersecurity-Fundamentals-Presentation",
+      "url": "https://github.com/dr-skaragiannis/Cybersecurity-Fundamentals-Presentation",
+      "language": "HTML",
+      "description": "",
+      "site": "https://dr-skaragiannis.github.io/Cybersecurity-Fundamentals-Presentation/"
+    },
+    {
+      "name": "Lifeform",
+      "url": "https://github.com/dr-skaragiannis/Lifeform",
+      "language": "TypeScript",
+      "description": "A calm, local-first pomodoro workspace - focus timer, task board, ambience and momentum tracking. React 19 + TypeScript + Vite + Tailwind 4, compiled to a single self-contained HTML file.",
+      "site": "https://dr-skaragiannis.github.io/Lifeform/"
+    },
+    {
+      "name": "FlowState-pages",
+      "url": "https://github.com/dr-skaragiannis/FlowState-pages",
+      "language": "HTML",
+      "description": "Public single-file build of Flowstate",
+      "site": "https://dr-skaragiannis.github.io/FlowState-pages/"
+    },
+    {
+      "name": "ZeroCrowd",
+      "url": "https://github.com/dr-skaragiannis/ZeroCrowd",
+      "language": "TypeScript",
+      "description": ""
+    },
+    {
+      "name": "MeshCrowd",
+      "url": "https://github.com/dr-skaragiannis/MeshCrowd",
+      "language": "JavaScript",
+      "description": "Multi-Band Passive RF Sensing on Commodity Smartphones"
+    },
+    {
+      "name": "Digital-Forensics-and-Incident-Response-Presentation",
+      "url": "https://github.com/dr-skaragiannis/Digital-Forensics-and-Incident-Response-Presentation",
+      "language": "TypeScript",
+      "description": "",
+      "site": "https://dr-skaragiannis.github.io/Digital-Forensics-and-Incident-Response-Presentation/"
+    },
+    {
+      "name": "5G-IoT-Threat-Repository",
+      "url": "https://github.com/dr-skaragiannis/5G-IoT-Threat-Repository",
+      "language": "Python",
+      "description": "5G / IoT network threat research dataset: anonymised 5G testbed captures and CICFlow netflow exports"
+    },
+    {
+      "name": "Cybersecurity-Fundamentals",
+      "url": "https://github.com/dr-skaragiannis/Cybersecurity-Fundamentals",
+      "language": "HTML",
+      "description": "",
+      "site": "https://dr-skaragiannis.github.io/Cybersecurity-Fundamentals/"
+    },
+    {
+      "name": "data-dash",
+      "url": "https://github.com/dr-skaragiannis/data-dash",
+      "language": "TypeScript",
+      "description": "",
+      "site": "https://dr-skaragiannis.github.io/data-dash/"
+    },
+    {
+      "name": "pacman-game-development-2",
+      "url": "https://github.com/dr-skaragiannis/pacman-game-development-2",
+      "language": "TypeScript",
+      "description": "Classic Pac-Man recreated in the browser (React + TypeScript + Vite + Canvas)",
+      "site": "https://dr-skaragiannis.github.io/pacman-game-development-2/"
+    },
+    {
+      "name": "pacman-game-development",
+      "url": "https://github.com/dr-skaragiannis/pacman-game-development",
+      "language": "TypeScript",
+      "description": "Classic Pac-Man recreated in the browser (React + TypeScript + Vite + Canvas)",
+      "site": "https://dr-skaragiannis.github.io/pacman-game-development/"
+    },
+    {
+      "name": "ionian-islands-website-development-3",
+      "url": "https://github.com/dr-skaragiannis/ionian-islands-website-development-3",
+      "language": "TypeScript",
+      "description": "Immersive single-page travel site for the seven Ionian Islands (React + Vite + Tailwind)",
+      "site": "https://dr-skaragiannis.github.io/ionian-islands-website-development-3/"
+    },
+    {
+      "name": "Kompfarming",
+      "url": "https://github.com/dr-skaragiannis/Kompfarming",
+      "language": "TypeScript",
+      "description": "Corporate / farm website for KOMP Farming — Kostas Brellas, Agios Konstantinos, Farsala, Thessaly, Greece."
+    },
+    {
+      "name": "ZeroCrowd-PhishGame",
+      "url": "https://github.com/dr-skaragiannis/ZeroCrowd-PhishGame",
+      "language": "HTML",
+      "description": "A live phishing simulation training arena. Point-and-click the suspicious indicators, explain your reasoning, level up.",
+      "site": "https://dr-skaragiannis.github.io/ZeroCrowd-PhishGame/"
+    },
+    {
+      "name": "dicom_simulation",
+      "url": "https://github.com/dr-skaragiannis/dicom_simulation",
+      "language": "Python",
+      "description": "A DICOM simulator in Python sending \".dcm\" files from a local folder to a PACS server using pynetdicom and pydicom."
+    },
+    {
+      "name": "eHealth-DT",
+      "url": "https://github.com/dr-skaragiannis/eHealth-DT",
+      "language": "Python",
+      "description": "Digital Twin for Healthcare Services"
+    },
+    {
+      "name": "lynis-report-converter",
+      "url": "https://github.com/dr-skaragiannis/lynis-report-converter",
+      "language": "Perl",
+      "description": ""
+    }
+  ],
   "publications": [
     {
       "year": 2025,
@@ -583,7 +780,12 @@
             "t": "Domain realism",
             "d": "Healthcare (DICOM/IoMT), automotive, and 5G/6G threat models embedded in exercises."
           }
-        ]
+        ],
+        "repos": {
+          "eyebrow": "Open source",
+          "title": "Code repositories",
+          "site": "Live site"
+        }
       },
       "teaching": {
         "eyebrow": "Teaching",
@@ -1151,7 +1353,12 @@
             "t": "Ρεαλισμός πεδίου",
             "d": "Μοντέλα απειλών υγείας (DICOM/IoMT), αυτοκινήτου και 5G/6G ενσωματωμένα στις ασκήσεις."
           }
-        ]
+        ],
+        "repos": {
+          "eyebrow": "Ανοιχτός κώδικας",
+          "title": "Αποθετήρια κώδικα",
+          "site": "Ζωντανή σελίδα"
+        }
       },
       "teaching": {
         "eyebrow": "Διδασκαλία",

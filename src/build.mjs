@@ -553,6 +553,21 @@ ${cta(t, href)}`;
           </div>
         </div>
       </section>
+      <section class="section">
+        <div class="wrap">
+          ${sectionHead(p.repos.eyebrow, p.repos.title, ext(L.github, `${esc(t.common.github)} →`, "link-arrow"))}
+          <div class="list repos reveal">
+            ${C.repositories.map((r) => `<article class="list__item">
+              <div class="list__year">${esc(r.language)}</div>
+              <div>
+                <h3 class="list__title">${ext(r.url, esc(r.name))}</h3>
+                ${r.description ? `<p class="list__sub">${esc(r.description)}</p>` : ""}
+                ${r.site ? `<div class="card__links">${ext(r.site, `${esc(p.repos.site)} ↗`)}</div>` : ""}
+              </div>
+            </article>`).join("\n            ")}
+          </div>
+        </div>
+      </section>
       <section class="section section--soft">
         <div class="wrap">
           ${sectionHead(t.common.methodologicalThemes, t.common.collaborativeProgrammes)}
@@ -701,9 +716,12 @@ for (const lang of LANGS) {
   }
 }
 
+// Project sites served from the same host (other repos' GitHub Pages)
+for (const r of C.repositories) if (r.site && r.site.startsWith(`${C.site}/`)) sitemap.push(r.site);
+
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map((u) => `  <url><loc>${u}</loc><changefreq>monthly</changefreq><priority>${u.endsWith(".io/") ? "1.0" : "0.8"}</priority></url>`).join("\n")}
 </urlset>
 `);
-console.log(`Built ${sitemap.length} pages.`);
+console.log(`Built ${LANGS.length * PAGES.length} pages.`);
